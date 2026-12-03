@@ -106,6 +106,7 @@
 .c-table th:nth-child(n+3), .c-table td:nth-child(n+3) { text-align: right; }
 .c-table th:last-child, .c-table td:last-child { padding-right: 0; }
 .c-table td:last-child { font-weight: 500; }
+.c-table .short { display: none; }
 .c-table col.id { width: 48px; } .c-table col.n { width: 68px; } .c-table col.conf { width: 104px; } .c-table col.ice { width: 56px; }
 /* solution: the self-hosted prototype */
 .c-proto { display: flex; justify-content: center; padding: 0 20px; }
@@ -143,32 +144,59 @@
   .c-brief { grid-template-columns: 1fr 1fr; padding: 32px 20px 20px; }
 }
 
-@media (max-width: 860px) {
-  .c-cards { flex-direction: column; align-items: center; gap: 20px; }
-  .c-card { flex-basis: auto; min-height: 0; max-width: 320px; }
-  .c-panels { grid-template-columns: 1fr; }
-  .c-panels div { height: 240px; }
-  .c-proto { padding: 0 10px; }
-  .c-proto iframe { height: 640px; }
-  .c-bench-grid { grid-template-columns: 1fr; padding-left: 0; }
-  .c-bench-item { min-height: 0; }
-  .c-bench-logos { position: static; margin: 0 0 -20px -9px; }
-  .c-col.pad { padding: 0 20px; }
-  .c-col:not(.pad) { padding: 0 10px; }
-  .c-brief { grid-template-columns: 1fr; }
-  .c-hero h1 { font-size: 44px; }
-  .c-hero-lede { font-size: 18px; }
-  .c-head h2 { font-size: 28px; }
-  .c-sub { font-size: 18px; }
-  .c-table th:nth-child(n+3), .c-table td:nth-child(n+3) { font-size: 12px; }
-  .c-table th { font-size: 10px; letter-spacing: 0; padding-right: 8px; }
-  .c-table td { padding-right: 8px; }
-}
-
 /* the section already has the 10px gutter; don't add it twice */
 .c-section > .c-figure, .c-section > .c-panels { padding: 0; }
 .clalit .label { margin: 0; padding: 0; text-align: inherit; }
+
+/* PHONE AND SMALL TABLET */
 @media (max-width: 860px) {
-  /* two-line headings need more than the 28px desktop line height */
-  .clalit h2[style] { line-height: 1.1 !important; }
+  .c-hero h1 { font-size: 44px; }
+  .c-hero-lede { font-size: 18px; text-wrap: balance; }
+
+  .c-brief { grid-template-columns: 1fr 1fr; gap: 24px 16px; padding: 32px 20px 0; }
+  .c-brief > div { min-height: 0; }
+  .c-brief p:not(.label) { font-size: 14px; line-height: 20px; }
+
+  /* one left edge (20px) for every text column */
+  .c-section, .clalit #benchmarks { gap: 28px; padding-top: 64px !important; }
+  .c-col, .c-col.pad { padding: 0 10px; }
+  .c-col { gap: 16px; }
+
+  /* every section title the same size, including the inline-styled ones */
+  .clalit h2, .clalit h2[style] { font-size: 26px !important; line-height: 1.15 !important; font-weight: 500; }
+  .c-head { gap: 12px; }
+  .c-sub { font-size: 18px; line-height: 25px; }
+
+  .c-cards { flex-direction: column; align-items: center; gap: 28px; }
+  .c-card { flex-basis: auto; min-height: 0; max-width: 320px; padding: 0; }
+  .c-card p:not(.label) { font-size: 20px; }
+
+  .c-finding { gap: 12px; }
+  .c-finding .n { flex-basis: 18px; }
+
+  /* the seven audit screens stay legible: swipe sideways */
+  .c-figure.scroll { overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+  .c-figure.scroll img { width: auto; max-width: none; height: 300px; }
+
+  .c-bench-logos { position: static; display: block; width: 138px; height: 60px; margin: 12px 0 -8px -8px; }
+  .c-bench-head .c-sub { margin-top: 12px !important; }
+  .c-bench-grid { grid-template-columns: 1fr; gap: 24px; padding-left: 0; }
+  .c-bench-item { min-height: 0; }
+
+  /* hypotheses: stays a table; narrow score columns leave the width to the text */
+  .c-table { table-layout: fixed; }
+  .c-table col.id { width: 28px; } .c-table col.n { width: 34px; } .c-table col.conf { width: 38px; } .c-table col.ice { width: 36px; }
+  .c-table th { font-size: 10px; letter-spacing: 0; padding: 0 6px 8px 0; white-space: nowrap; }
+  .c-table td { font-size: 13px; line-height: 18px; padding: 12px 6px 12px 0; }
+  .c-table th:nth-child(n+3), .c-table td:nth-child(n+3) { padding-right: 0; padding-left: 4px; }
+  .c-table .full { display: none; }
+  .c-table .short { display: inline; }
+
+  .c-proto { padding: 0; }
+  .c-proto iframe { height: min(640px, 78vh); height: min(640px, 78svh); }
+
+  .c-panels { grid-template-columns: 1fr; }
+  .c-panels div { height: 220px; }
+
+  .clalit + .footer { padding-top: 80px; }
 }

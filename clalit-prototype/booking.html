@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&amp;display=swap">
 <link rel="stylesheet" href="./fig/fig-tokens.css">
 <link rel="stylesheet" href="./fig/fig-assets.css">
-<style>html,body{margin:0;padding:0;background:#e6e9ee}*::-webkit-scrollbar{width:0;height:0;display:none}input::placeholder{color:rgb(72,102,131)}a{color:rgb(0,125,186)}a:hover{color:rgb(0,106,158)}@keyframes clspin{to{transform:rotate(360deg)}}</style>
+<style>html,body{margin:0;padding:0;background:#e6e9ee}@media (max-width:879px){.cl-map{display:none!important}}*::-webkit-scrollbar{width:0;height:0;display:none}input::placeholder{color:rgb(72,102,131)}a{color:rgb(0,125,186)}a:hover{color:rgb(0,106,158)}@keyframes clspin{to{transform:rotate(360deg)}}</style>
 </helmet>
 <div dir="ltr" style="min-height:100vh;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:48px;padding:24px;box-sizing:border-box;font-family:'Open Sans',system-ui,sans-serif">
 
@@ -20,7 +20,7 @@
 
 <div style="position: relative; flex-shrink: 0; width: {{ phoneW }}px; height: {{ phoneH }}px">
 <sc-if value="{{ showMap }}" hint-placeholder-val="{{ true }}">
-<div style="position:absolute;right:100%;top:50%;transform:translateY(-50%);margin-right:48px;display:flex;flex-direction:column;gap:4px;width:200px">
+<div class="cl-map" style="position:absolute;right:100%;top:50%;transform:translateY(-50%);margin-right:48px;display:flex;flex-direction:column;gap:4px;width:200px">
   
   <sc-for list="{{ flowMap }}" as="f" hint-placeholder-count="7">
     <div onClick="{{ f.go }}" style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;cursor:pointer;background:{{ f.bg }};color:{{ f.fg }};font-size:13px;line-height:18px;transition:background .2s" style-hover="background:rgba(6,28,63,.06)">
@@ -31,7 +31,7 @@
 </div>
 </sc-if>
 
-<div dir="rtl" style="position:absolute;left:0;top:0;width:402px;height:874px;transform:scale({{ scale }});transform-origin:0 0;border-radius:{{ radius }}px;overflow:hidden;background:#fff;box-shadow:{{ bezel }};font-family:'Open Sans Hebrew','Open Sans',system-ui,sans-serif;letter-spacing:.01em;color:rgb(6,28,63);-webkit-font-smoothing:antialiased;user-select:none">
+<div dir="rtl" style="position:absolute;left:calc({{ phoneW }}px / 2 - 201px * {{ scale }});top:calc({{ phoneH }}px / 2 - 437px * {{ scale }});width:402px;height:874px;transform:scale({{ scale }});transform-origin:0 0;border-radius:{{ radius }}px;overflow:hidden;background:#fff;box-shadow:{{ bezel }};font-family:'Open Sans Hebrew','Open Sans',system-ui,sans-serif;letter-spacing:.01em;color:rgb(6,28,63);-webkit-font-smoothing:antialiased;user-select:none">
 
 <!-- 01 HOME -->
 <div data-screen-label="01 Home" style="position:absolute;inset:0;background:#fff;overflow:hidden;transform:{{ S.home.tf }};opacity:{{ S.home.op }};z-index:{{ S.home.z }};transition:{{ S.home.tr }};pointer-events:{{ S.home.pe }};visibility:{{ S.home.vis }}">
