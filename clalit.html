@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clalit Redesign - Balzhima</title>
+  <meta name="description" content="Booking an appointment shouldn’t ruin your day." />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f6f6" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151515" />
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-3.png" media="(prefers-color-scheme: light)" />
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-1.png" media="(prefers-color-scheme: dark)" />
+  <link rel="alternate icon" type="image/png" sizes="32x32" href="img/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="img/Apple%20Touch.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://balzhima.com/clalit" />
+  <meta property="og:title" content="Clalit Redesign - Balzhima" />
+  <meta property="og:description" content="Booking an appointment shouldn’t ruin your day." />
+  <meta property="og:image" content="https://balzhima.com/img/Social%20Preview.png" />
+  <meta property="twitter:card" content="summary_large_image" />
+  <meta property="twitter:title" content="Clalit Redesign - Balzhima" />
+  <meta property="twitter:description" content="Booking an appointment shouldn’t ruin your day." />
+  <meta property="twitter:image" content="https://balzhima.com/img/Social%20Preview.png" />
+  <link rel="canonical" href="https://balzhima.com/clalit" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Codystar:wght@400&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/clalit.css" />
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script>
+  const lenis = new Lenis({
+    duration: 1,
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    smoothWheel: true,
+    syncTouch: false,
+  });
+
+  function raf(time) {
+    lenis.raf(time);
+    requestAnimationFrame(raf);
+  }
+
+  requestAnimationFrame(raf);
+</script>
+
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-track" id="navTrack">
+      <div class="nav-pill" id="navPill"></div>
+      <a href="/" class="nav-item">ABOUT</a>
+      <a href="/works" class="nav-item active">WORKS</a>
+      <a href="/archive" class="nav-item">ARCHIVE</a>
+    </div>
+  </nav>
+
+  <main class="clalit">
+
+    <nav class="c-toc hidden" aria-label="Sections">
+      <ul>
+        <li><a href="#problem"><span class="line" aria-hidden="true"></span><span class="name">Problem &amp; goal</span></a></li>
+        <li><a href="#audit"><span class="line" aria-hidden="true"></span><span class="name">UX audit</span></a></li>
+        <li><a href="#benchmarks"><span class="line" aria-hidden="true"></span><span class="name">Benchmarks</span></a></li>
+        <li><a href="#hypotheses"><span class="line" aria-hidden="true"></span><span class="name">Hypotheses</span></a></li>
+        <li><a href="#solution"><span class="line" aria-hidden="true"></span><span class="name">Solution</span></a></li>
+        <li><a href="#testing"><span class="line" aria-hidden="true"></span><span class="name">Testing &amp; results</span></a></li>
+        <li><a href="#conclusion"><span class="line" aria-hidden="true"></span><span class="name">Conclusion</span></a></li>
+      </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="c-hero">
+      <div class="c-hero-title">
+        <h1>Clalit</h1>
+        <p class="c-hero-lede">Booking an appointment shouldn’t ruin your day.</p>
+      </div>
+      <div class="c-tags">
+        <span class="pill">ux research</span>
+        <span class="pill">ui redesign</span>
+        <span class="pill">healthtech</span>
+        <span class="pill">B2C</span>
+        <span class="pill">hebrew</span>
+        <span class="pill">RTL</span>
+        <span class="pill">design system</span>
+      </div>
+      <p class="c-time">Reading time 12 min</p>
+    </section>
+
+    <div class="c-figure hero">
+      <img class="case-img" src="img/clalit/hero.png" width="2480" height="1311" fetchpriority="high" decoding="async" alt="Before: two screens of the current Clalit booking search. After: wireframes of a booking start screen and a blood-count result." />
+    </div>
+
+    <!-- BRIEF -->
+    <section class="c-brief">
+      <div><p class="label">Context</p><p>Self-initiated case on a real product. Not affiliated with Clalit.</p></div>
+      <div><p class="label">Platform</p><p>Mobile app</p></div>
+      <div><p class="label">My role</p><p>Product designer: research, flows, wireframes, prototype, testing</p></div>
+      <div><p class="label">Timeline</p><p>September - November<br>2026</p></div>
+    </section>
+
+    <!-- PROBLEM & GOAL -->
+    <section class="c-section" id="problem">
+      <div class="c-col pad" style="gap:40px">
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <h2 style="font-size:36px;line-height:28px;text-transform:uppercase">Problem &amp; goal</h2>
+          <div class="c-lede">
+            <p class="c-sub">In Israel, <button type="button" class="c-note-btn" aria-expanded="false" aria-controls="note-1">about 1 in 4 specialist</button><sup>1</sup> appointments that aren’t cancelled end with the patient not showing up.</p>
+            <aside class="c-note" id="note-1">① <a href="https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.11-75A-PartB/EN/2024.11-75A-PartB-601-Medical-Specialists-Taktzir-EN.pdf" target="_blank" rel="noopener">State Comptroller of Israel, Waiting Times for Specialist Medical Services, Nov 2024 (2022 data, all four health funds) ↗︎</a></aside>
+          </div>
+        </div>
+        <div class="c-cards">
+          <div class="c-card"><p class="label">Problem</p><p>Empty appointments and phone bookings <u>cost Clalit money</u>. A confusing booking flow makes both more likely.</p></div>
+          <div class="c-card"><p class="label">Our goal</p><p>More members book a specialist <u>in the app</u> instead of calling, and fewer booked appointments go unused.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UX AUDIT -->
+    <section class="c-section" id="audit">
+      <div class="c-col pad">
+        <div class="c-head"><h2>I. UX audit</h2><span class="pill">More ↗︎</span></div>
+        <p class="c-sub">I went through the current booking flow as a member would, step by step, and noted every place things got confusing.</p>
+        <div class="c-findings">
+          <div class="c-finding"><span class="n">01</span><p><b>Booking is behind a second tab.</b> The booking button opens your upcoming appointments first. To book, you tap “New appointment” on top of that.</p></div>
+          <div class="c-finding"><span class="n">02</span><p><b>Two dropdowns do one job.</b> “Field” defaults to “All professions”, and you still pick a “Profession” from a long list that mixes doctors, tests and clinics.</p></div>
+          <div class="c-finding"><span class="n">03</span><p><b>A pop-up interrupts the form.</b> Right after you pick a profession, it asks “Is the appointment too far?” and points to an online doctor, before you know how long the wait is. The same message returns above the list of doctors.</p></div>
+          <div class="c-finding"><span class="n">04</span><p><b>A long, flat list.</b> About 40 doctors over five pages, some listed twice, each card showing only the first free date and no sign of distance. There’s no quick way back to a doctor you already saw.</p></div>
+          <div class="c-finding"><span class="n">05</span><p><b>The date and time page is long.</b> You pick a date in the calendar, then scroll down to see the times.</p></div>
+          <div class="c-finding"><span class="n">06</span><p><b>One tap books the appointment.</b> “Book appointment” sits next to time slots. There’s no summary and no confirmation step.</p></div>
+          <div class="c-finding"><span class="n">07</span><p><b>The success page has no direct calendar or cancel button.</b> The date, time and address are clear at the top, but adding it to a calendar means emailing the details to yourself. The only buttons are “Update appointment” and “Print”, although the page asks you to cancel a day ahead if you can’t come.</p></div>
+        </div>
+      </div>
+      <div class="c-figure">
+        <img class="case-img" src="img/clalit/ux-audit.png" width="2840" height="930" loading="lazy" decoding="async" alt="Seven screens from the current Clalit booking flow, numbered 01 to 07, one for each point in the audit." />
+      </div>
+    </section>
+
+    <!-- BENCHMARKS -->
+    <section class="c-section" id="benchmarks" style="padding-top:92px">
+      <div class="c-col">
+        <div class="c-bench-head">
+          <div class="c-head"><h2>II. Benchmarks</h2><span class="pill">More ↗︎</span></div>
+          <img class="c-bench-logos" src="img/clalit/benchmark-logos.png" width="312" height="136" loading="lazy" alt="EMIAS, Zocdoc and Maccabi logos" />
+          <p class="c-sub" style="margin-top:20px">How Maccabi, EMIAS and Zocdoc handle the same tasks.</p>
+        </div>
+        <div class="c-bench-grid">
+          <div class="c-bench-item"><p class="label">01</p><h3>Booking is one tap away</h3><p>Zocdoc shows your next visit and one “Book an appointment” button. Maccabi puts “Book” and “Change or cancel” side by side.</p></div>
+          <div class="c-bench-item"><p class="label">02</p><h3>They ask in plain words</h3><p>Zocdoc asks for a visit reason, like “Rash” or “Itching”, instead of a medical field or a specialisation.</p></div>
+          <div class="c-bench-item"><p class="label">03</p><h3>They help you pick fast</h3><p>Maccabi shows the next free date and a Book button on each doctor card, and lists doctors you’ve seen. Zocdoc has “Book again”.</p></div>
+          <div class="c-bench-item"><p class="label">04</p><h3>Dates and times sit together</h3><p>Maccabi shows the calendar and the times on one screen. Zocdoc lists each day with its times, even days with none.</p></div>
+          <div class="c-bench-item"><p class="label">05</p><h3>You review before you book</h3><p>Maccabi, EMIAS and Zocdoc all show a review screen first. Zocdoc warns only when you book, and only if you already have a similar visit.</p></div>
+          <div class="c-bench-item"><p class="label">06</p><h3>They help you show up</h3><p>Zocdoc and Maccabi have an “Add to calendar” button. EMIAS puts cancel on the same screen and asks for early notice so others can book.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HYPOTHESES -->
+    <section class="c-section" id="hypotheses">
+      <div class="c-col">
+        <div class="c-head"><h2>Hypotheses</h2><span class="pill">More ↗︎</span></div>
+        <p class="c-sub">Five bets from the audit, scored with ICE (impact × confidence × ease).</p>
+        <table class="c-table">
+          <colgroup><col class="id"><col><col class="n"><col class="conf"><col class="n"><col class="ice"></colgroup>
+          <thead><tr><th>ID</th><th>Hypothesis</th><th>Impact</th><th>Confidence</th><th>Ease</th><th>ICE</th></tr></thead>
+          <tbody>
+            <tr><td>H5</td><td>If the success page has “Add to calendar” and “Cancel” buttons, fewer booked appointments go unused.</td><td>9</td><td>6</td><td>7</td><td>378</td></tr>
+            <tr><td>H4</td><td>If members review the details and confirm before booking, fewer slots are booked by mistake.</td><td>7</td><td>6</td><td>8</td><td>336</td></tr>
+            <tr><td>H1</td><td>If the long search becomes a short step-by-step wizard, more members finish booking in the app instead of calling.</td><td>8</td><td>6</td><td>5</td><td>240</td></tr>
+            <tr><td>H2</td><td>If the booking button opens “New appointment” first, more members start booking in the app.</td><td>6</td><td>4</td><td>8</td><td>192</td></tr>
+            <tr><td>H3</td><td>If the find-a-doctor page has a “By date / By doctor” switch, members reach a suitable slot faster.</td><td>5</td><td>4</td><td>6</td><td>120</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SOLUTION: interactive prototype, hosted with the site -->
+    <section class="c-section" id="solution">
+      <div class="c-col">
+        <h2 style="font-size:36px;line-height:28px;text-transform:uppercase">Solution</h2>
+        <p class="c-sub">A short booking flow: one decision per screen, a check before you book, and a way to change or cancel afterwards.</p>
+      </div>
+      <div class="c-proto">
+        <iframe src="clalit-prototype/booking.html" title="Interactive prototype of the redesigned Clalit booking flow" loading="lazy"></iframe>
+      </div>
+    </section>
+
+    <!-- TESTING & RESULTS -->
+    <section class="c-section" id="testing">
+      <div class="c-col pad">
+        <div class="c-head"><h2>Testing &amp; results</h2><span class="pill">More ↗︎</span></div>
+      </div>
+      <div class="c-panels" aria-hidden="true"><div></div><div></div></div>
+    </section>
+
+    <!-- CONCLUSION -->
+    <section class="c-section" id="conclusion">
+      <div class="c-col pad">
+        <h2 style="font-size:36px;line-height:28px;text-transform:uppercase">Conclusion</h2>
+        <p class="c-sub">What the work showed, what stayed open, and what comes next.</p>
+        <p class="label">What it showed</p>
+        <p class="label" style="margin-top:1px">What remains</p>
+        <p class="label" style="margin-top:1px">If I continued</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer works">
+          <div class="footer-left">
+        <p>© 2026 Balaganova Balzhima</p>
+        </div>
+      <div class="footer-right">
+        <a href="mailto:b.balaganova@gmail.com">email</a>
+        <a href="https://www.instagram.com/__balzhima/" target="_blank">instagram</a>
+      </div>
+  </footer>
+
+  <script src="assets/js/nav.js"></script>
+  <script src="assets/js/cursor.js"></script>
+  <script src="assets/js/case-lightbox.js"></script>
+  <script src="assets/js/clalit.js"></script>
+</body>
+</html>

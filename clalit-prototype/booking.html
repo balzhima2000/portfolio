@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="./fig/fig-tokens.css">
+<link rel="stylesheet" href="./fig/fig-assets.css">
+<style>html,body{margin:0;padding:0;background:#e6e9ee}*::-webkit-scrollbar{width:0;height:0;display:none}input::placeholder{color:rgb(72,102,131)}a{color:rgb(0,125,186)}a:hover{color:rgb(0,106,158)}@keyframes clspin{to{transform:rotate(360deg)}}</style>
+</helmet>
+<div dir="ltr" style="min-height:100vh;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:48px;padding:24px;box-sizing:border-box;font-family:'Open Sans',system-ui,sans-serif">
+
+
+
+<div style="position: relative; flex-shrink: 0; width: {{ phoneW }}px; height: {{ phoneH }}px">
+<sc-if value="{{ showMap }}" hint-placeholder-val="{{ true }}">
+<div style="position:absolute;right:100%;top:50%;transform:translateY(-50%);margin-right:48px;display:flex;flex-direction:column;gap:4px;width:200px">
+  
+  <sc-for list="{{ flowMap }}" as="f" hint-placeholder-count="7">
+    <div onClick="{{ f.go }}" style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;cursor:pointer;background:{{ f.bg }};color:{{ f.fg }};font-size:13px;line-height:18px;transition:background .2s" style-hover="background:rgba(6,28,63,.06)">
+      <span style="font-size:11px;font-weight:700;opacity:.6;width:16px">{{ f.n }}</span>
+      <span style="font-weight:{{ f.fw }}">{{ f.label }}</span>
+    </div>
+  </sc-for>
+</div>
+</sc-if>
+
+<div dir="rtl" style="position:absolute;left:0;top:0;width:402px;height:874px;transform:scale({{ scale }});transform-origin:0 0;border-radius:{{ radius }}px;overflow:hidden;background:#fff;box-shadow:{{ bezel }};font-family:'Open Sans Hebrew','Open Sans',system-ui,sans-serif;letter-spacing:.01em;color:rgb(6,28,63);-webkit-font-smoothing:antialiased;user-select:none">
+
+<!-- 01 HOME -->
+<div data-screen-label="01 Home" style="position:absolute;inset:0;background:#fff;overflow:hidden;transform:{{ S.home.tf }};opacity:{{ S.home.op }};z-index:{{ S.home.z }};transition:{{ S.home.tr }};pointer-events:{{ S.home.pe }};visibility:{{ S.home.vis }}">
+  <div ref="{{ refs.home }}" onScroll="{{ onScroll.home }}" style="position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none">
+    <div style="position:relative;min-height:987px;padding:61px 0 72px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:32px">
+      <div style="position: sticky; top: 0; align-self: stretch; height: 117px; margin: -61px 0 -12px; display: flex; flex-direction: row; align-items: center; justify-content: space-between; padding: 61px 24px 12px 20px; box-sizing: border-box; width: 100%; z-index: 20; backdrop-filter: blur(30px) saturate(1.6); -webkit-backdrop-filter: blur(30px) saturate(1.6); box-shadow: {{ S.home.hd }}; transition: box-shadow .2s; background-color: rgba(255,255,255,0.2)">
+        <x-import component-from-global-scope="Logo" from="./fig/Components.bundle.js" hint-size="40px,40px"></x-import>
+        <div style="display:flex;flex-direction:row;gap:16px">
+          <div onClick="{{ toastAI }}" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s" style-active="transform:scale(.9)"><div style="width:40px;height:40px;border-radius:999px;background:rgb(176,224,64);display:flex;align-items:center;justify-content:center"><x-import component-from-global-scope="IconAISearch" from="./fig/Components.bundle.js" hint-size="25px,25px"></x-import></div></div>
+          <div onClick="{{ toastMenu }}" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s" style-active="transform:scale(.9)"><div style="width:40px;height:40px;border-radius:999px;background:#fff;border:1px solid rgb(237,237,241);box-sizing:border-box;display:flex;align-items:center;justify-content:center"><x-import component-from-global-scope="IconMenu" from="./fig/Components.bundle.js" hint-size="20px,20px"></x-import></div></div>
+        </div>
+      </div><div style="position:absolute;left:-133.85px;top:472px;width:608.691px;height:401.995px;pointer-events:none"><x-import component-from-global-scope="DecorBackgroundGlow" from="./fig/Components.bundle.js" hint-size="608px,402px"></x-import></div>
+      
+      <div style="position:relative;width:126px;display:flex;flex-direction:column;align-items:center;gap:12px">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:20px">
+          <div style="width:112px;height:112px"><x-import component-from-global-scope="Avatar" from="./fig/Components.bundle.js" hint-size="112px,112px"></x-import></div>
+          <span style="font-weight:700;font-size:23px;line-height:28px;white-space:nowrap">בלז'ימה</span>
+        </div>
+        <div onClick="{{ toastFile }}" style="align-self:stretch;height:44px;border-radius:12px;background:rgb(204,239,252);display:flex;align-items:center;justify-content:center;padding:0 16px;font-size:14px;line-height:22px;white-space:nowrap;cursor:pointer;transition:transform .15s" style-active="transform:scale(.96)">לתיק הרפואי שלי</div>
+      </div>
+      <div style="position:relative;align-self:stretch;display:flex;flex-direction:column;align-items:center;gap:8px">
+        <div style="height:22px;display:flex;flex-direction:row;align-items:center;gap:4px">
+          
+          <span style="font-weight:700;font-size:14px;line-height:22px;white-space:nowrap">באיזה נושא אפשר לעזור לך?</span>
+        </div>
+        <div style="align-self: stretch; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; padding: 12px 0 32px; margin: -12px 0 -32px">
+          <div style="display: flex; flex-direction: row; gap: 8px; padding: 0 24px; width: max-content">
+            <div onClick="{{ toastSoon }}" style="width:104px;height:104px;border-radius:16px;background:#fff;box-shadow:0px 5px 24px 0px rgba(17,43,85,0.1);display:flex;flex-direction:column;align-items:center;gap:2px;padding:16px;box-sizing:border-box;cursor:pointer;transition:transform .15s,background .15s" style-active="transform:scale(.95);background:rgb(238,249,254)">
+              <div style="width:36px;height:36px;flex-shrink:0"><x-import component-from-global-scope="IconServiceMyDoctor" from="./fig/Components.bundle.js" hint-size="36px,36px"></x-import></div>
+              <span style="font-size:14px;line-height:16px;text-align:center">הרופא/ה והמרפאה שלי</span>
+            </div>
+            <div onClick="{{ goMenu }}" style="width:104px;height:104px;border-radius:16px;background:#fff;box-shadow:0px 5px 24px 0px rgba(17,43,85,0.1);display:flex;flex-direction:column;align-items:center;gap:2px;padding:16px;box-sizing:border-box;cursor:pointer;transition:transform .15s,background .15s" style-active="transform:scale(.95);background:rgb(238,249,254)">
+              <div style="width:36px;height:36px;flex-shrink:0"><x-import component-from-global-scope="IconServiceAppointment" from="./fig/Components.bundle.js" hint-size="36px,36px"></x-import></div>
+              <span style="font-size:14px;line-height:16px;text-align:center">זימון תורים</span>
+            </div>
+            <div onClick="{{ toastSoon }}" style="width:104px;height:104px;border-radius:16px;background:#fff;box-shadow:0px 5px 24px 0px rgba(17,43,85,0.1);display:flex;flex-direction:column;align-items:center;gap:2px;padding:16px;box-sizing:border-box;cursor:pointer;transition:transform .15s,background .15s" style-active="transform:scale(.95);background:rgb(238,249,254)">
+              <div style="width:36px;height:36px;flex-shrink:0"><x-import component-from-global-scope="IconServiceDocuments" from="./fig/Components.bundle.js" hint-size="36px,36px"></x-import></div>
+              <span style="font-size:14px;line-height:16px;text-align:center">אישורים וטפסים</span>
+            </div>
+            <div onClick="{{ toastSoon }}" style="width:104px;height:104px;border-radius:16px;background:#fff;box-shadow:0px 5px 24px 0px rgba(17,43,85,0.1);display:flex;flex-direction:column;align-items:center;gap:2px;padding:16px;box-sizing:border-box;cursor:pointer;transition:transform .15s,background .15s" style-active="transform:scale(.95);background:rgb(238,249,254)">
+              <div style="width:36px;height:36px;flex-shrink:0"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M14.3907 23.4416C16.0144 22.9362 16.4614 24.1538 18.5858 22.9763C20.002 22.1912 21.1659 20.4667 22.0776 17.8028L22.6153 32.359C21.4365 34.0684 19.5561 34.9231 16.9743 34.9231C14.3924 34.9231 13.3221 33.5138 13.7635 30.6952C13.0992 26.1964 13.3082 23.7785 14.3907 23.4416Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FFE6D8"/><path d="M17.6139 8.74556C18.6728 8.74556 19.5311 7.88722 19.5311 6.8284C19.5311 5.76958 18.6728 4.91124 17.6139 4.91124C16.5551 4.91124 15.6968 5.76958 15.6968 6.8284C15.6968 7.88722 16.5551 8.74556 17.6139 8.74556Z" fill="#FFE6D8"/><path d="M22.6153 9.28204V30.3077C22.6153 32.8567 20.5489 34.9231 17.9999 34.9231C15.4509 34.9231 13.3845 32.8567 13.3845 30.3077V9.28204" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke="#061C3F"/><path d="M22.6152 9.28204H24.6665" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke="#061C3F"/><path d="M11.3333 9.28204H13.3845" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke="#061C3F"/><path d="M20.8094 3.63313C21.5152 3.63313 22.0875 3.0609 22.0875 2.35503C22.0875 1.64915 21.5152 1.07692 20.8094 1.07692C20.1035 1.07692 19.5312 1.64915 19.5312 2.35503C19.5312 3.0609 20.1035 3.63313 20.8094 3.63313Z" fill="#FFE6D8"/><path d="M13.8975 16.9743H22.1026" stroke-width="1.4" stroke-linecap="square" stroke="#061C3F"/></svg></div>
+              <span style="font-size:14px;line-height:16px;text-align:center">בדיקות והפניות</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="position:relative;align-self:stretch;display:flex;flex-direction:column;gap:8px">
+        <div style="height:44px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:0 20px">
+          <div style="display:flex;flex-direction:row;align-items:center;gap:4px">
+            <x-import component-from-global-scope="IconBell" from="./fig/Components.bundle.js" hint-size="20px,20px"></x-import>
+            <span style="font-weight:700;font-size:14px;line-height:22px;white-space:nowrap">{{ notesTitle }}</span>
+          </div>
+          <div onClick="{{ toastFilter }}" style="height:44px;display:flex;flex-direction:row;align-items:center;gap:2px;cursor:pointer;color:rgb(0,125,186)">
+            <x-import component-from-global-scope="IconFilter" from="./fig/Components.bundle.js" hint-size="20px,20px"></x-import>
+            <span style="font-size:14px;line-height:22px">סינון</span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;padding:0 20px">
+          <sc-for list="{{ notes }}" as="n" hint-placeholder-count="2">
+            <div style="border-radius:30px;background:rgb(204,239,252);padding:12px 20px 20px 12px;display:flex;flex-direction:column;align-items:flex-start;gap:16px;box-shadow:{{ n.ring }};transition:box-shadow .6s">
+              <div style="align-self:stretch;display:flex;flex-direction:row;align-items:flex-start">
+                <div style="flex:1;display:flex;flex-direction:column;gap:8px;padding:8px 0">
+                  <span style="font-weight:700;font-size:18px;line-height:24px">{{ n.title }}</span>
+                  <span style="font-size:16px;line-height:22px;color:rgb(72,102,131)">{{ n.details }}</span>
+                </div>
+                <div onClick="{{ toastMore }}" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;border-radius:999px" style-active="background:rgba(6,28,63,.06)"><x-import component-from-global-scope="IconMore" from="./fig/Components.bundle.js" hint-size="20px,20px"></x-import></div>
+              </div>
+              <div onClick="{{ n.onAction }}" style="height:56px;border-radius:16px;background:#fff;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 20px 0 12px;font-size:14px;line-height:22px;white-space:nowrap;cursor:pointer;transition:transform .15s" style-active="transform:scale(.96)"><span>{{ n.action }}</span><div style="width:16px;height:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><div style="width:7px;height:7px;border-bottom:1.5px solid rgb(6,28,63);border-left:1.5px solid rgb(6,28,63);transform:translateX(1.5px) rotate(45deg)"></div></div></div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    <div onClick="{{ closeSheet }}" style="position: absolute; inset: 0; z-index: 400; background: rgba(6,28,63,.32); opacity: {{ sheetUI.op }}; pointer-events: {{ sheetUI.pe }}; transition: opacity .3s; left: 72px; top: 19px"></div></div>
+  </div>
+</div>
+
+<!-- 02 BOOKING MENU -->
+<div data-screen-label="02 Booking menu" style="position:absolute;inset:0;background:#fff;overflow:hidden;transform:{{ S.menu.tf }};opacity:{{ S.menu.op }};z-index:{{ S.menu.z }};transition:{{ S.menu.tr }};pointer-events:{{ S.menu.pe }};visibility:{{ S.menu.vis }}">
+  <div ref="{{ refs.menu }}" onScroll="{{ onScroll.menu }}" style="position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none">
+    <div style="position:relative;min-height:964px;padding:201px 0 72px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:16px;overflow:hidden">
+      <div style="position:absolute;inset:0;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent 132px,#000 240px);mask-image:linear-gradient(to bottom,transparent 0,transparent 132px,#000 240px)"><div style="position:absolute;left:0;top:0;width:873px;height:578px;transform:matrix(0,-1,1,0,-88,386);transform-origin:0 0;pointer-events:none"><div style="width:608.691px;height:401.995px;transform:scale(1.4342,1.4378);transform-origin:0 0"><x-import component-from-global-scope="DecorBackgroundGlow" from="./fig/Components.bundle.js" hint-size="608px,402px"></x-import></div></div></div>
+      <div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:6px">
+        <x-import component-from-global-scope="IconCalendarClock" from="./fig/Components.bundle.js" hint-size="44px,44px"></x-import>
+        <span style="font-weight:700;font-size:23px;line-height:28px;white-space:nowrap">זימון תורים</span>
+      </div>
+      <div style="position:relative;width:314px;height:50px;border-radius:999px;background:#fff;box-shadow:0px 5px 24px 0px rgba(17,43,85,0.1);padding:4px;box-sizing:border-box;display:flex;flex-direction:row;align-items:stretch">
+        <div style="position:absolute;top:4px;bottom:4px;left:4px;width:153px;border-radius:999px;background:rgb(204,239,252);transform:{{ menuSeg.tf }};transition:transform .35s cubic-bezier(.32,.72,0,1)"></div>
+        <div onClick="{{ menuSeg.right }}" style="position:relative;flex:1;display:flex;align-items:center;justify-content:center;font-size:14px;line-height:22px;font-weight:{{ menuSeg.fwR }};cursor:pointer;white-space:nowrap">מידע ותורים קיימים</div>
+        <div onClick="{{ menuSeg.left }}" style="position:relative;flex:1;display:flex;align-items:center;justify-content:center;font-size:14px;line-height:22px;font-weight:{{ menuSeg.fwL }};cursor:pointer;white-space:nowrap">זימון תור חדש</div>
+      </div>
+      <div style="position:relative;align-self:stretch;padding:0 17px;display:{{ menuSeg.gridD }};opacity:{{ menuSeg.op }};transform:{{ menuSeg.ty }};transition:opacity .3s,transform .35s cubic-bezier(.32,.72,0,1)">
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:17px">
+          <sc-for list="{{ categories }}" as="c" hint-placeholder-count="8">
+            <div onClick="{{ c.onTap }}" style="height:130px;border-radius:16px;background:#fff;border:1px solid rgb(237,237,241);display:flex;flex-direction:column;align-items:center;padding:18px 28px;box-sizing:border-box;cursor:pointer;transition:transform .18s,background .18s" style-active="transform:scale(.96);background:rgb(238,249,254)">
+              <div style="width:60px;height:60px;flex-shrink:0"><x-import component-from-global-scope="{{ c.icon }}" from="./fig/Components.bundle.js" hint-size="60px,60px"></x-import></div>
+              <span style="height:44px;align-self:stretch;font-size:14px;line-height:16px;text-align:center;font-weight:700;display:flex;align-items:center;justify-content:center">{{ c.label }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="position:relative;align-self:stretch;padding:0 20px;display:{{ menuSeg.existD }};flex-direction:column;gap:12px;opacity:{{ menuSeg.op }};transform:{{ menuSeg.ty }};transition:opacity .3s,transform .35s cubic-bezier(.32,.72,0,1)">
+        <sc-for list="{{ appts }}" as="n" hint-placeholder-count="1">
+          <div style="border-radius:30px;background:rgb(204,239,252);padding:20px;display:flex;flex-direction:column;align-items:flex-start;gap:16px">
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <span style="font-weight:700;font-size:18px;line-height:24px">{{ n.title }}</span>
+              <span style="font-size:16px;line-height:22px;color:rgb(72,102,131)">{{ n.details }}</span>
+            </div>
+            <div onClick="{{ n.onAction }}" style="height:56px;border-radius:16px;background:#fff;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 20px 0 12px;font-size:14px;line-height:22px;cursor:pointer" style-active="transform:scale(.96)"><span>{{ n.action }}</span><div style="width:16px;height:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><div style="width:7px;height:7px;border-bottom:1.5px solid rgb(6,28,63);border-left:1.5px solid rgb(6,28,63);transform:translateX(1.5px) rotate(45deg)"></div></div></div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;top:0;left:0;right:0;height:132px;z-index:5;background:rgba(255,255,255,0.2);backdrop-filter:blur(30px) saturate(1.6);-webkit-backdrop-filter:blur(30px) saturate(1.6);display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:72px 17px 16px 17px;box-sizing:border-box">
+    <div style="display:flex;flex-direction:row;align-items:center;gap:93px">
+      <div onClick="{{ back }}" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s" style-active="transform:scale(.9)"><div style="width:40px;height:40px;border-radius:999px;background:#fff;border:1px solid rgb(237,237,241);box-sizing:border-box;display:flex;align-items:center;justify-content:center"><div style="width:7px;height:7px;border-top:1.5px solid rgb(6,28,63);border-right:1.5px solid rgb(6,28,63);transform:translateX(-1.5px) rotate(45deg)"></div></div></div>
+      <div style="display:flex;flex-direction:row;align-items:center;gap:6px"><div style="width:42px;height:42px;border-radius:999px;overflow:hidden;position:relative;flex-shrink:0"><div style="position:absolute;left:0;top:0;width:112px;height:112px;transform:scale(.375);transform-origin:0 0"><x-import component-from-global-scope="Avatar" from="./fig/Components.bundle.js" hint-size="112px,112px"></x-import></div></div><span style="font-size:14px;line-height:22px;color:rgb(72,102,131);white-space:nowrap">בלז'ימה</span></div>
+    </div>
+    <div onClick="{{ toastAI }}" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s" style-active="transform:scale(.9)"><div style="width:40px;height:40px;border-radius:999px;background:rgb(176,224,64);display:flex;align-items:center;justify-content:center"><x-import component-from-global-scope="IconAISearch" from="./fig/Components.bundle.js" hint-size="25px,25px"></x-import></div></div>
+  </div>
+</div>
+
+<!-- 03 SPECIALTY -->
+<div data-screen-label="03 Choosing a specialty" style="position:absolute;inset:0;background:#fff;overflow:hidden;transform:{{ S.spec.tf }};opacity:{{ S.spec.op }};z-index:{{ S.spec.z }};transition:{{ S.spec.tr }};pointer-events:{{ S.spec.pe }};visibility:{{ S.spec.vis }}">
+  <div ref="{{ refs.spec }}" onScroll="{{ onScroll.spec }}" style="position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none">
+    <div style="padding:132px 20px 72px;box-sizing:border-box;display:flex;flex-direction:column;gap:4px;min-height:874px">
+      <div style="position:sticky;top:0;z-index:4;background:rgba(255,255,255,0.2);backdrop-filter:blur(30px) saturate(1.6);-webkit-backdrop-filter:blur(30px) saturate(1.6);margin:-132px -20px 0;padding:144px 20px 12px;display:flex;flex-direction:column;gap:16px">
+      <span style="font-weight:700;font-size:23px;line-height:28px">בחירת מקצוע</span>
+      <div style="height:48px;border-radius:999px;background:#fff;box-shadow:{{ searchRing }};display:flex;flex-direction:row;align-items:center;gap:12px;padding:0 16px;box-sizing:border-box;transition:box-shadow .2s">
+        <input value="{{ specQuery }}" onChange="{{ onSpecQuery }}" onFocus="{{ onSearchFocus }}" onBlur="{{ onSearchBlur }}" placeholder="חיפוש מקצוע" style="flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:14px;line-height:22px;color:rgb(6,28,63);text-align:right;padding:0">
+        <div style="width:20px;height:20px;position:relative;flex-shrink:0"><div style="position:absolute;left:3.5px;top:3.5px;width:11px;height:11px;border:1.5px solid rgb(68,85,111);border-radius:999px;box-sizing:border-box"></div><div style="position:absolute;left:13px;top:12px;width:1.5px;height:5px;background:rgb(68,85,111);border-radius:2px;transform:rotate(-45deg)"></div></div>
+      </div>
+      </div>
+      <div style="display:flex;flex-direction:column;padding-bottom:16px">
+        <sc-for list="{{ specList }}" as="s" hint-placeholder-count="12">
+          <div onClick="{{ s.onTap }}" style="height:52px;border-bottom:{{ s.bd }};display:flex;flex-direction:row;align-items:center;gap:12px;padding:0 4px;box-sizing:border-box;cursor:pointer;transition:background .15s" style-active="background:rgb(238,249,254)">
+            <span style="flex:1;font-size:14px;line-height:22px;text-align:right">{{ s.label }}</span>
+            <div style="width:16px;height:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><div style="width:7px;height:7px;border-bottom:1.5px solid rgb(6,28,63);border-left:1.5px solid rgb(6,28,63);transform:translateX(1.5px) rotate(45deg)"></div></div>
+          </div>
+        </sc-for>
+        <sc-if value="{{ specEmpty }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:40px 0;text-align:center;font-size:14px;line-height:22px;color:rgb(72,102,131)">לא נמצאו מקצועות בשם הזה</div>
+        </sc-if>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;top:0;left:0;right:0;height:132px;z-index:5;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:72px 17px 16px 17px;box-sizing:border-box;box-shadow:{{ S.spec.hd }};transition:box-shadow .2s">
+    <div style="display:flex;flex-direction:row;align-items:center;gap:93px">
+      <div onClick="{{ back }}" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s" style-active="transform:scale(.9)"><div style="width:40px;height:40px;border-radius:999px;background:#fff;border:1px solid rgb(237,237,241);box-sizing:border-box;display:flex;align-items:center;justify-content:center"><div style="width:7px;height:7px;border-top:1.5px solid rgb(6,28,63);border-right:1.5px solid rgb(6,28,63);transform:translateX(-1.5px) rotate(45deg)"></div></div></div>
+      <div style="display:flex;flex-direction:row;align-items:center;gap:6px"><div style="width:42px;height:42px;border-radius:999px;overflow:hidden;position:relative;flex-shrink:0"><div style="position:absolute;left:0;top:0;width:112px;height:112px;transform:scale(.375);transform-origin:0 0"><x-import component-from-global-scope="Avatar" from="./fig/Components.bundle.js" hint-size="112px,112px"></x-import></div></div><span style="font-size:14px;line-height:22px;color:rgb(72,102,131);white-space:nowrap">בלז'ימה</span></div>
+    </div>
+    <div onClick="{{ toastAI }}" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s" style-active="transform:scale(.9)"><div style="width:40px;height:40px;border-radius:999px;background:rgb(176,224,64);display:flex;align-items:center;justify-content:center"><x-import component-from-global-scope="IconAISearch" from="./fig/Components.bundle.js" hint-size="25px,25px"></x-import></div></div>
+  </div>
+</div>
+
+<!-- 04 DOCTOR -->
+<div data-screen-label="04 Choosing a doctor" style="position:absolute;inset:0;background:#fff;overflow:hidden;transform:{{ S.doc.tf }};opacity:{{ S.doc.op }};z-index:{{ S.doc.z }};transition:{{ S.doc.tr }};pointer-events:{{ S.doc.pe }};visibility:{{ S.doc.vis }}">
+  <div ref="{{ refs.doc }}" onScroll="{{ onScroll.doc }}" style="position:absolute;inset:0;overflow-y:{{ scrollLock }};overflow-x:hidden;scrollbar-width:none">
+    <div style="padding:144px 20px 72px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-height:874px">
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <span style="font-weight:700;font-size:23px;line-height:28px">בחירת רופא/ה</span>
+        <span style="font-size:16px;line-height:22px;color:rgb(72,102,131)">{{ specLabel }}</span>
+      </div>
+      <div style="position:relative;height:50px;border-radius:999px;background:#fff;box-shadow:0px 5px 24px 0px rgba(17,43,85,0.1);padding:4px;box-sizing:border-box;display:flex;flex-direction:row;align-items:stretch">
+        <div style="position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:rgb(204,239,252);transform:{{ docSeg.tf }};transition:transform .35s cubic-bezier(.32,.72,0,1)"></div>
+        <div onClick="{{ docSeg.right }}" style="position:relative;flex:1;display:flex;align-items:center;justify-content:center;font-size:14px;line-height:22px;font-weight:{{ docSeg.fwR }};cursor:pointer">לפי רופא</div>
+        <div onClick="{{ docSeg.left }}" style="position:relative;flex:1;display:flex;align-items:center;justify-content:center;font-size:14px;line-height:22px;font-weight:{{ docSeg.fwL }};cursor:pointer">לפי תאריך</div>
+      </div>
+      <div style="position:relative;z-index:7;display:flex;flex-direction:row;gap:8px;align-items:center">
+        <div onClick="{{ toggleCity }}" style="height:38px;border-radius:999px;background:{{ cityChip.bg }};box-shadow:{{ cityChip.ring }};display:flex;flex-direction:row;align-items:center;gap:8px;padding:8px 16px;box-sizing:border-box;cursor:pointer;font-size:14px;line-height:22px;white-space:nowrap;transition:background .2s,box-shadow .2s" style-active="transform:scale(.96)">
+          <span>{{ city }}</span>
+          <div style="width:6px;height:6px;border-bottom:1.5px solid rgb(6,28,63);border-left:1.5px solid rgb(6,28,63);transform:{{ cityChip.chev }};transition:transform .25s cubic-bezier(.32,.72,0,1)"></div>
+        </div>
+        <div style="position:absolute;top:46px;right:0;width:220px;background:#fff;border-radius:16px;box-shadow:0px 5px 24px 0px rgba(17,43,85,0.14);padding:8px;box-sizing:border-box;display:flex;flex-direction:column;gap:2px;max-height:272px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;transform-origin:top right;opacity:{{ cityPop.op }};transform:{{ cityPop.tf }};pointer-events:{{ cityPop.pe }};transition:opacity .2s,transform .3s cubic-bezier(.32,.72,0,1)">
+          <span style="padding:8px 16px 6px;font-size:12px;line-height:16px;color:rgb(72,102,131);flex-shrink:0">בחירת יישוב</span>
+          <sc-for list="{{ cityList }}" as="c" hint-placeholder-count="6">
+            <div onClick="{{ c.onTap }}" style="height:48px;flex-shrink:0;border-radius:10px;display:flex;flex-direction:row;align-items:center;gap:8px;padding:0 16px;cursor:pointer;background:{{ c.bg }};transition:background .15s" style-hover="background:rgb(238,249,254)">
+              <span style="flex:1;font-size:14px;line-height:22px;font-weight:{{ c.fw }}">{{ c.label }}</span>
+              <div style="width:4px;height:8px;border-right:1.5px solid rgb(0,106,158);border-bottom:1.5px solid rgb(0,106,158);transform:translateY(-1px) rotate(45deg);opacity:{{ c.check }}"></div>
+            </div>
+          </sc-for>
+        </div>
+        <div onClick="{{ toggleNearby }}" style="height:38px;border-radius:999px;background:{{ nearbyChip.bg }};box-shadow:{{ nearbyChip.ring }};display:flex;flex-direction:row;align-items:center;gap:6px;padding:8px 18px;box-sizing:border-box;cursor:pointer;font-size:14px;line-height:22px;font-weight:{{ nearbyChip.fw }};white-space:nowrap;transition:background .2s,box-shadow .2s" style-active="transform:scale(.96)">
+          <div style="width:{{ nearbyChip.cw }}px;overflow:hidden;transition:width .2s;display:flex;justify-content:center"><div style="width:4px;height:8px;border-right:1.5px solid rgb(6,28,63);border-bottom:1.5px solid rgb(6,28,63);transform:translateY(-1px) rotate(45deg);flex-shrink:0"></div></div>
+          <span>כולל יישובים בסביבה</span>
+        </div>
+      </div>
+
+      <div style="display:{{ docSeg.docD }};flex-direction:column;padding-bottom:16px;opacity:{{ docSeg.op }};transform:{{ docSeg.ty }};transition:opacity .3s,transform .35s cubic-bezier(.32,.72,0,1)">
+        <sc-for list="{{ doctors }}" as="d" hint-placeholder-count="6">
+          <div onClick="{{ d.onTap }}" style="height:107px;background:#fff;border-bottom:{{ d.bd }};display:flex;flex-direction:row;align-items:center;gap:12px;padding:20px 16px;box-sizing:border-box;cursor:pointer;transition:background .15s" style-active="background:rgb(238,249,254)">
+            <x-import component-from-global-scope="DoctorAvatar" from="./fig/Components.bundle.js" gender="{{ d.gender }}" text1="{{ d.initial }}" hint-size="44px,44px"></x-import>
+            <div style="flex:1;display:flex;flex-direction:column;text-align:right">
+              <span style="font-weight:700;font-size:14px;line-height:22px">{{ d.name }}</span>
+              <span style="font-size:14px;line-height:22px;color:rgb(72,102,131)">{{ d.clinic }}</span>
+              <div style="display:flex;flex-direction:row;gap:4px;font-size:14px;line-height:22px">
+                <span style="color:rgb(72,102,131)">תור פנוי קרוב:</span>
+                <span style="font-weight:700;color:rgb(0,125,186)">{{ d.nextLabel }}</span>
+              </div>
+            </div>
+            <div style="width:16px;height:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><div style="width:7px;height:7px;border-bottom:1.5px solid rgb(6,28,63);border-left:1.5px solid rgb(6,28,63);transform:translateX(1.5px) rotate(45deg)"></div></div>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="display:{{ docSeg.dateD }};flex-direction:column;gap:16px;opacity:{{ docSeg.op }};transform:{{ docSeg.ty }};transition:opacity .3s,transform .35s cubic-bezier(.32,.72,0,1)">
+        <span style="font-weight:700;font-size:18px;line-height:24px">{{ monthDate }}</span>
+        <div ref="{{ refs.stripDate }}" style="margin:0 -20px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth">
+          <div style="display:flex;flex-direction:row;gap:8px;padding:0 20px;width:max-content">
+            <sc-for list="{{ daysDate }}" as="d" hint-placeholder-count="7">
+              <div data-day="{{ d.d }}" onClick="{{ d.onTap }}" style="width:56px;height:64px;border-radius:16px;background:{{ d.bg }};box-shadow:{{ d.ring }};display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:{{ d.cur }};transition:background .2s,transform .15s" style-active="transform:scale(.94)">
+                <span style="font-size:12px;line-height:16px;color:{{ d.fg2 }};opacity:{{ d.op }}">{{ d.wd }}</span>
+                <span style="font-size:16px;line-height:22px;font-weight:{{ d.fw }};color:{{ d.fg }};opacity:{{ d.op }}">{{ d.label }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:row">
+          <div onClick="{{ openSheetDate }}" style="display:flex;flex-direction:row;align-items:center;gap:8px;cursor:pointer;color:rgb(0,125,186)">
+            <x-import component-from-global-scope="IconCalendar" from="./fig/Components.bundle.js" hint-size="20px,20px"></x-import>
+            <span style="font-size:14px;line-height:22px">בחירה בלוח שנה</span>
+          </div>
+        </div>
+        <sc-for list="{{ slotsDate }}" as="g" hint-placeholder-count="3">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <span style="font-weight:700;font-size:14px;line-height:22px">{{ g.label }}</span>
+            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+              <sc-for list="{{ g.slots }}" as="sl" hint-placeholder-count="6">
+                <div onClick="{{ sl.onTap }}" style="height:56px;border-radius:16px;background:{{ sl.bg }};display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 4px;box-sizing:border-box;cursor:pointer;transition:background .2s,transform .15s" style-active="transform:scale(.95)">
+                  <span style="font-weight:700;font-size:16px;line-height:22px;color:{{ sl.fg }}">{{ sl.time }}</span>
+                  <span style="font-size:12px;line-height:16px;color:{{ sl.fg2 }}">{{ sl.doc }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+  <div onClick="{{ closeCity }}" style="position:absolute;inset:0;z-index:6;pointer-events:{{ cityPop.pe }}"></div>
+  <div style="position:absolute;top:0;left:0;right:0;height:132px;z-index:8;background:rgba(255,255,255,0.2);backdrop-filter:blur(30px) saturate(1.6);-webkit-backdrop-filter:blur(30px) saturate(1.6);display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:72px 17px 16px 17px;box-sizing:border-box;box-shadow:{{ S.doc.hd }};transition:box-shadow .2s">
+    <div style="display:flex;flex-direction:row;align-items:center;gap:93px">
+      <div onClick="{{ back }}" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s" style-active="transform:scale(.9)"><div style="width:40px;height:40px;border-radius:999px;background:#fff;border:1px solid rgb(237,237,241);box-sizing:border-box;display:flex;align-items:center;justify-content:center"><div style="width:7px;height:7px;border-top:1.5px solid rgb(6,28,63);border-right:1.5px solid rgb(6,28,63);transform:translateX(-1.5px) rotate(45deg)"></div></div></div>
+      <div style="display:flex;flex-direction:row;align-items:center;gap:6px"><div style="width:42px;height:42px;border-radius:999px;overflow:hidden;position:relative;flex-shrink:0"><div style="position:absolute;left:0;top:0;width:112px;height:112px;transform:scale(.375);transform-origin:0 0"><x-import component-from-global-scope="Avatar" from="./fig/Components.bundle.js" hint-size="112px,112px"></x-import></div></div><span style="font-size:14px;line-height:22px;color:rgb(72,102,131);white-space:nowrap">בלז'ימה</span></div>
+    </div>
+    <div onClick="{{ toastAI }}" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s" style-active="transform:scale(.9)"><div style="width:40px;height:40px;border-radius:999px;background:rgb(176,224,64);display:flex;align-items:center;justify-content:center"><x-import component-from-global-scope="IconAISearch" from="./fig/Components.bundle.js" hint-size="25px,25px"></x-import></div></div>
+  </div>
+</div>
+
+<!-- 05 DATE & TIME -->
+<div data-screen-label="05 Choosing date and time" style="position:absolute;inset:0;background:#fff;overflow:hidden;transform:{{ S.dt.tf }};opacity:{{ S.dt.op }};z-index:{{ S.dt.z }};transition:{{ S.dt.tr }};pointer-events:{{ S.dt.pe }};visibility:{{ S.dt.vis }}">
+  <div ref="{{ refs.dt }}" onScroll="{{ onScroll.dt }}" style="position:absolute;inset:0;overflow-y:{{ scrollLock }};overflow-x:hidden;scrollbar-width:none">
+    <div style="padding:144px 20px 72px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;min-height:896px">
+      <span style="font-weight:700;font-size:23px;line-height:28px">בחירת תאריך ושעה</span>
+      <div style="height:68px;border-radius:12px;background:rgb(238,249,254);display:flex;flex-direction:row;align-items:center;gap:12px;padding:12px;box-sizing:border-box">
+        <x-import component-from-global-scope="DoctorAvatar" from="./fig/Components.bundle.js" gender="{{ dtDoc.gender }}" text1="{{ dtDoc.initial }}" hint-size="44px,44px"></x-import>
+        <div style="flex:1;display:flex;flex-direction:column">
+          <span style="font-weight:700;font-size:14px;line-height:22px">{{ dtDoc.name }}</span>
+          <span style="font-size:14px;line-height:22px;color:rgb(72,102,131)">{{ spec }}</span>
+        </div>
+      </div>
+      <span style="font-weight:700;font-size:18px;line-height:24px">{{ monthDt }}</span>
+      <div ref="{{ refs.stripDt }}" style="margin:0 -20px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth">
+        <div style="display:flex;flex-direction:row;gap:8px;padding:0 20px;width:max-content">
+          <sc-for list="{{ daysDt }}" as="d" hint-placeholder-count="7">
+            <div data-day="{{ d.d }}" onClick="{{ d.onTap }}" style="width:56px;height:64px;border-radius:16px;background:{{ d.bg }};box-shadow:{{ d.ring }};display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:{{ d.cur }};transition:background .2s,transform .15s" style-active="transform:scale(.94)">
+              <span style="font-size:12px;line-height:16px;color:{{ d.fg2 }};opacity:{{ d.op }}">{{ d.wd }}</span>
+              <span style="font-size:16px;line-height:22px;font-weight:{{ d.fw }};color:{{ d.fg }};opacity:{{ d.op }}">{{ d.label }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:row">
+        <div onClick="{{ openSheetDt }}" style="display:flex;flex-direction:row;align-items:center;gap:8px;cursor:pointer;color:rgb(0,125,186)">
+          <img src="./calendar-mx6iwrii-h8om.svg" alt="" style="width:20px;height:20px;display:block">
+          <span style="font-size: 14px; line-height: 22px; font-weight: 700">בחירה בלוח שנה</span>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;opacity:{{ dtPanel.op }};transform:{{ dtPanel.ty }};transition:opacity .25s,transform .3s cubic-bezier(.32,.72,0,1)">
+        <sc-for list="{{ slotsDt }}" as="g" hint-placeholder-count="3">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <span style="font-weight:700;font-size:14px;line-height:22px">{{ g.label }}</span>
+            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+              <sc-for list="{{ g.slots }}" as="sl" hint-placeholder-count="6">
+                <div onClick="{{ sl.onTap }}" style="height:48px;border-radius:16px;background:{{ sl.bg }};display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,transform .15s" style-active="transform:scale(.95)">
+                  <span style="font-weight:700;font-size:16px;line-height:22px;color:{{ sl.fg }}">{{ sl.time }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute;top:0;left:0;right:0;height:132px;z-index:5;background:rgba(255,255,255,0.2);backdrop-filter:blur(30px) saturate(1.6);-webkit-backdrop-filter:blur(30px) saturate(1.6);display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:72px 17px 16px 17px;box-sizing:border-box;box-shadow:{{ S.dt.hd }};transition:box-shadow .2s">
+    <div style="display:flex;flex-direction:row;align-items:center;gap:93px">
+      <div onClick="{{ back }}" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s" style-active="transform:scale(.9)"><div style="width:40px;height:40px;border-radius:999px;background:#fff;border:1px solid rgb(237,237,241);box-sizing:border-box;display:flex;align-items:center;justify-content:center"><div style="width:7px;height:7px;border-top:1.5px solid rgb(6,28,63);border-right:1.5px solid rgb(6,28,63);transform:translateX(-1.5px) rotate(45deg)"></div></div></div>
+      <div style="display:flex;flex-direction:row;align-items:center;gap:6px"><div style="width:42px;height:42px;border-radius:999px;overflow:hidden;position:relative;flex-shrink:0"><div style="position:absolute;left:0;top:0;width:112px;height:112px;transform:scale(.375);transform-origin:0 0"><x-import component-from-global-scope="Avatar" from="./fig/Components.bundle.js" hint-size="112px,112px"></x-import></div></div><span style="font-size:14px;line-height:22px;color:rgb(72,102,131);white-space:nowrap">בלז'ימה</span></div>
+    </div>
+    <div onClick="{{ toastAI }}" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s" style-active="transform:scale(.9)"><div style="width:40px;height:40px;border-radius:999px;background:rgb(176,224,64);display:flex;align-items:center;justify-content:center"><x-import component-from-global-scope="IconAISearch" from="./fig/Components.bundle.js" hint-size="25px,25px"></x-import></div></div>
+  </div>
+</div>
+
+<!-- 06 CONFIRM -->
+<div data-screen-label="06 Confirm appointment" style="position:absolute;inset:0;background:#fff;overflow:hidden;transform:{{ S.confirm.tf }};opacity:{{ S.confirm.op }};z-index:{{ S.confirm.z }};transition:{{ S.confirm.tr }};pointer-events:{{ S.confirm.pe }};visibility:{{ S.confirm.vis }};display:flex;flex-direction:column">
+  <div style="height:132px;flex-shrink:0;position:relative;z-index:5;background:rgba(255,255,255,0.2);backdrop-filter:blur(30px) saturate(1.6);-webkit-backdrop-filter:blur(30px) saturate(1.6);display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:72px 17px 16px 17px;box-sizing:border-box">
+    <div style="display:flex;flex-direction:row;align-items:center;gap:93px">
+      <div onClick="{{ back }}" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s" style-active="transform:scale(.9)"><div style="width:40px;height:40px;border-radius:999px;background:#fff;border:1px solid rgb(237,237,241);box-sizing:border-box;display:flex;align-items:center;justify-content:center"><div style="width:7px;height:7px;border-top:1.5px solid rgb(6,28,63);border-right:1.5px solid rgb(6,28,63);transform:translateX(-1.5px) rotate(45deg)"></div></div></div>
+      <div style="display:flex;flex-direction:row;align-items:center;gap:6px"><div style="width:42px;height:42px;border-radius:999px;overflow:hidden;position:relative;flex-shrink:0"><div style="position:absolute;left:0;top:0;width:112px;height:112px;transform:scale(.375);transform-origin:0 0"><x-import component-from-global-scope="Avatar" from="./fig/Components.bundle.js" hint-size="112px,112px"></x-import></div></div><span style="font-size:14px;line-height:22px;color:rgb(72,102,131);white-space:nowrap">בלז'ימה</span></div>
+    </div>
+    <div onClick="{{ toastAI }}" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s" style-active="transform:scale(.9)"><div style="width:40px;height:40px;border-radius:999px;background:rgb(176,224,64);display:flex;align-items:center;justify-content:center"><x-import component-from-global-scope="IconAISearch" from="./fig/Components.bundle.js" hint-size="25px,25px"></x-import></div></div>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;gap:16px;padding:12px 20px 32px;box-sizing:border-box;overflow:hidden">
+    <div style="display:flex;flex-direction:column;gap:4px">
+      <span style="font-weight:700;font-size:23px;line-height:28px">אישור התור</span>
+      <span style="font-size:16px;line-height:22px;color:rgb(72,102,131)">בדקו את הפרטים לפני האישור</span>
+    </div>
+    <div style="display:flex;flex-direction:column">
+      <div style="height:68px;border-radius:12px;background:rgb(238,249,254);display:flex;flex-direction:row;align-items:center;gap:12px;padding:12px;box-sizing:border-box">
+        <x-import component-from-global-scope="DoctorAvatar" from="./fig/Components.bundle.js" gender="{{ bk.doc.gender }}" text1="{{ bk.doc.initial }}" hint-size="44px,44px"></x-import>
+        <div style="flex:1;display:flex;flex-direction:column">
+          <span style="font-weight:700;font-size:14px;line-height:22px">{{ bk.doc.name }}</span>
+          <span style="font-size:14px;line-height:22px;color:rgb(72,102,131)">{{ bk.spec }}</span>
+        </div>
+      </div>
+      <div style="border-radius:12px;background:#fff;display:flex;flex-direction:column">
+        <sc-for list="{{ confirmRows }}" as="r" hint-placeholder-count="4">
+          <div style="min-height:71px;border-bottom:1px solid rgb(237,237,241);display:flex;flex-direction:row;align-items:center;gap:12px;padding:12px 16px;box-sizing:border-box">
+            <div style="flex:1;display:flex;flex-direction:column;gap:2px">
+              <span style="font-size:14px;line-height:16px;color:rgb(72,102,131)">{{ r.label }}</span>
+              <span style="font-weight:700;font-size:14px;line-height:22px">{{ r.value }}</span>
+              <sc-if value="{{ r.hasExtra }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;line-height:16px;color:rgb(72,102,131)">{{ r.extra }}</span></sc-if>
+            </div>
+            <sc-if value="{{ r.hasLink }}" hint-placeholder-val="{{ false }}">
+              <div onClick="{{ r.onLink }}" aria-label="העתקה" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;border-radius:999px;transition:background .15s,transform .15s" style-active="background:rgb(238,249,254);transform:scale(.9)">
+                <img src="./fig/icon-copy.svg" alt="" style="width:20px;height:20px;display:block">
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    <div style="flex:1"></div>
+    <div onClick="{{ confirmBooking }}" style="position:relative;height:56px;flex-shrink:0;border-radius:12px;background:rgb(0,106,158);display:flex;align-items:center;justify-content:center;padding:0 16px;cursor:pointer;opacity:{{ sendOp }};transition:opacity .2s,transform .15s" style-active="transform:scale(.98)">
+      <span style="font-size:18px;line-height:24px;font-weight:700;color:#fff;white-space:nowrap">{{ confirmLabel }}</span>
+      
+      <sc-if value="{{ sending }}" hint-placeholder-val="{{ false }}">{{ spinner }}</sc-if>
+    </div>
+  </div>
+</div>
+
+<!-- 07 BOOKED -->
+<div data-screen-label="07 Appointment booked" style="position:absolute;inset:0;background:#fff;overflow:hidden;transform:{{ S.booked.tf }};opacity:{{ S.booked.op }};z-index:{{ S.booked.z }};transition:{{ S.booked.tr }};pointer-events:{{ S.booked.pe }};visibility:{{ S.booked.vis }};display:flex;flex-direction:column">
+  <div style="height:132px;flex-shrink:0;position:relative;z-index:5;background:rgba(255,255,255,0.2);backdrop-filter:blur(30px) saturate(1.6);-webkit-backdrop-filter:blur(30px) saturate(1.6);display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:72px 17px 16px 17px;box-sizing:border-box">
+    <div style="display:flex;flex-direction:row;align-items:center;gap:93px">
+      <div onClick="{{ goHome }}" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s" style-active="transform:scale(.9)"><div style="position:relative;width:40px;height:40px;border-radius:999px;background:#fff;border:1px solid rgb(237,237,241);box-sizing:border-box"><div style="position:absolute;left:11px;top:18.25px;width:16px;height:1.5px;background:rgb(6,28,63);border-radius:2px;transform:rotate(45deg)"></div><div style="position:absolute;left:11px;top:18.25px;width:16px;height:1.5px;background:rgb(6,28,63);border-radius:2px;transform:rotate(-45deg)"></div></div></div>
+      <div style="display:flex;flex-direction:row;align-items:center;gap:6px"><div style="width:42px;height:42px;border-radius:999px;overflow:hidden;position:relative;flex-shrink:0"><div style="position:absolute;left:0;top:0;width:112px;height:112px;transform:scale(.375);transform-origin:0 0"><x-import component-from-global-scope="Avatar" from="./fig/Components.bundle.js" hint-size="112px,112px"></x-import></div></div><span style="font-size:14px;line-height:22px;color:rgb(72,102,131);white-space:nowrap">בלז'ימה</span></div>
+    </div>
+    <div onClick="{{ toastShare }}" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s" style-active="transform:scale(.9)"><div style="width:40px;height:40px;border-radius:999px;background:#fff;border:1px solid rgb(237,237,241);box-sizing:border-box;display:flex;align-items:center;justify-content:center"><img src="./fig/icon-share.svg" alt="" style="width:20px;height:20px;display:block"></div></div>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;gap:16px;padding:12px 20px 32px;box-sizing:border-box;overflow:hidden">
+    <div style="height:102px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px">
+      <div style="position:relative;width:62px;height:62px;border-radius:999px;background:rgb(176,224,64);transform:{{ bkAnim.badge }};opacity:{{ bkAnim.bop }};transition:transform .55s cubic-bezier(.34,1.56,.64,1),opacity .25s">
+        <img src="./check-mx6iuvvr-19f4.svg" alt="" style="position:absolute;left:20px;top:22.567px;width:22px;height:16.867px;transform:{{ bkAnim.check }};transition:transform .4s cubic-bezier(.34,1.56,.64,1) .18s">
+      </div>
+      <span style="font-weight:700;font-size:23px;line-height:28px;white-space:nowrap;opacity:{{ bkAnim.op }};transform:{{ bkAnim.ty }};transition:opacity .4s .12s,transform .5s cubic-bezier(.32,.72,0,1) .12s">התור נקבע בהצלחה</span>
+    </div>
+    <div style="display: flex; flex-direction: column; opacity: {{ bkAnim.op }}; transform: {{ bkAnim.ty }}; transition: opacity .4s .22s,transform .55s cubic-bezier(.32,.72,0,1) .22s; overflow: visible">
+      <div style="height:68px;border-radius:12px;background:rgb(238,249,254);display:flex;flex-direction:row;align-items:center;gap:12px;padding:12px;box-sizing:border-box">
+        <x-import component-from-global-scope="DoctorAvatar" from="./fig/Components.bundle.js" gender="{{ bk.doc.gender }}" text1="{{ bk.doc.initial }}" hint-size="44px,44px"></x-import>
+        <div style="flex:1;display:flex;flex-direction:column">
+          <span style="font-weight:700;font-size:14px;line-height:22px">{{ bk.doc.name }}</span>
+          <span style="font-size:14px;line-height:22px;color:rgb(72,102,131)">{{ bk.spec }}</span>
+        </div>
+      </div>
+      <div style="border-radius:12px;background:#fff;display:flex;flex-direction:column">
+        <sc-for list="{{ bookedRows }}" as="r" hint-placeholder-count="4">
+          <div style="min-height:71px;border-bottom:1px solid rgb(237,237,241);display:flex;flex-direction:row;align-items:center;gap:12px;padding:12px 16px;box-sizing:border-box">
+            <div style="flex:1;display:flex;flex-direction:column;gap:2px">
+              <span style="font-size:14px;line-height:16px;color:rgb(72,102,131)">{{ r.label }}</span>
+              <span style="font-weight:700;font-size:14px;line-height:22px">{{ r.value }}</span>
+              <sc-if value="{{ r.hasExtra }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;line-height:16px;color:rgb(72,102,131)">{{ r.extra }}</span></sc-if>
+            </div>
+            <sc-if value="{{ r.hasLink }}" hint-placeholder-val="{{ false }}">
+              <div onClick="{{ r.onLink }}" aria-label="העתקה" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;border-radius:999px;transition:background .15s,transform .15s" style-active="background:rgb(238,249,254);transform:scale(.9)">
+                <img src="./fig/icon-copy.svg" alt="" style="width:20px;height:20px;display:block">
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    <div style="flex:1"></div>
+    <div style="display:flex;flex-direction:column;gap:12px;opacity:{{ bkAnim.op }};transition:opacity .4s .35s">
+      <span style="font-size:14px;line-height:16px;text-align:center;color:rgb(72,102,131)">אפשר לשנות או לבטל את התור עד שעה לפני המועד</span>
+      <div style="display:flex;flex-direction:row;gap:12px">
+        <div onClick="{{ toastUpdate }}" style="flex:1;height:44px;border-radius:12px;background:rgb(204,239,252);display:flex;align-items:center;justify-content:center;font-size:14px;line-height:22px;cursor:pointer;transition:transform .15s" style-active="transform:scale(.97)">עדכון תור</div>
+        <div onClick="{{ cancelBooking }}" style="flex:1;height:44px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px rgb(179,38,30);display:flex;align-items:center;justify-content:center;font-size:14px;line-height:22px;color:rgb(179,38,30);cursor:pointer;transition:transform .15s" style-active="transform:scale(.97)">ביטול התור</div>
+      </div>
+    </div>
+    <div onClick="{{ goHome }}" style="position:relative;height:56px;flex-shrink:0;border-radius:12px;background:rgb(0,106,158);display:flex;align-items:center;justify-content:center;padding:0 16px;cursor:pointer;transition:transform .15s" style-active="transform:scale(.98)">
+      <span style="font-size:18px;line-height:24px;font-weight:700;color:#fff;white-space:nowrap">חזרה לדף הבית</span>
+    </div>
+  </div>
+</div>
+
+<!-- STATUS BAR -->
+<div dir="ltr" style="position:absolute;left:0;top:0;width:402px;height:62px;z-index:300;pointer-events:none">
+  <span style="position:absolute;left:0;top:19px;width:142px;text-align:center;font-family:-apple-system,'SF Pro Text',system-ui,sans-serif;font-weight:600;font-size:17px;line-height:22px;color:#000;letter-spacing:0">9:41</span>
+  <div style="position:absolute;left:138.5px;top:11px;width:125px;height:37px;border-radius:20px;background:#000"></div>
+  <div style="position:absolute;right:0;top:24px;width:142px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:7px">
+    <div style="display:flex;flex-direction:row;align-items:flex-end;gap:1.5px;height:12px"><div style="width:3px;height:4px;background:#000;border-radius:1px"></div><div style="width:3px;height:6px;background:#000;border-radius:1px"></div><div style="width:3px;height:9px;background:#000;border-radius:1px"></div><div style="width:3px;height:12px;background:#000;border-radius:1px"></div></div>
+    <div style="width:15px;height:11px;position:relative;overflow:hidden"><div style="position:absolute;left:0;top:0;width:15px;height:15px;border-radius:999px;border:2px solid #000;border-color:#000 transparent transparent transparent;box-sizing:border-box"></div><div style="position:absolute;left:3.5px;top:4px;width:8px;height:8px;border-radius:999px;border:2px solid #000;border-color:#000 transparent transparent transparent;box-sizing:border-box"></div><div style="position:absolute;left:6px;top:8px;width:3px;height:3px;border-radius:999px;background:#000"></div></div>
+    <div style="display:flex;flex-direction:row;align-items:center;gap:1px"><div style="width:25px;height:12px;border-radius:4px;border:1px solid rgba(0,0,0,.35);padding:1.5px;box-sizing:border-box"><div style="width:100%;height:100%;border-radius:2px;background:#000"></div></div><div style="width:1.5px;height:4px;border-radius:0 1px 1px 0;background:rgba(0,0,0,.4)"></div></div>
+  </div>
+</div>
+
+<!-- CALENDAR SHEET -->
+
+<div style="position:absolute;left:20px;right:20px;top:50%;z-index:401;background:#fff;border-radius:24px;padding:12px 16px 20px;box-sizing:border-box;transform:{{ sheetUI.tf }};opacity:{{ sheetUI.op }};pointer-events:{{ sheetUI.pe }};transform-origin:center;transition:transform .35s cubic-bezier(.34,1.3,.64,1),opacity .2s;display:flex;flex-direction:column;gap:12px;box-shadow:0px 5px 24px 0px rgba(17,43,85,0.1),0 24px 60px rgba(6,28,63,.18)">
+  <div style="display:flex;flex-direction:row;align-items:center;justify-content:space-between">
+    <span style="font-weight:700;font-size:18px;line-height:24px">בחירה בלוח שנה</span>
+    <div onClick="{{ closeSheet }}" aria-label="סגירה" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s" style-active="transform:scale(.9)"><div style="position:relative;width:40px;height:40px;border-radius:999px;background:#fff;border:1px solid rgb(237,237,241);box-sizing:border-box"><div style="position:absolute;left:11px;top:18.25px;width:16px;height:1.5px;background:rgb(6,28,63);border-radius:2px;transform:rotate(45deg)"></div><div style="position:absolute;left:11px;top:18.25px;width:16px;height:1.5px;background:rgb(6,28,63);border-radius:2px;transform:rotate(-45deg)"></div></div></div>
+  </div>
+  <div style="display:flex;flex-direction:row;align-items:center;gap:8px"><div onClick="{{ calPrev }}" style="width:40px;height:40px;border-radius:999px;background:#fff;border:1px solid rgb(237,237,241);box-sizing:border-box;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:{{ calNav.prevOp }};transition:opacity .2s,transform .15s" style-active="transform:scale(.9)"><div style="width:7px;height:7px;border-top:1.5px solid rgb(6,28,63);border-right:1.5px solid rgb(6,28,63);transform:translateX(-1.5px) rotate(45deg)"></div></div><span style="flex:1;text-align:center;font-weight:700;font-size:16px;line-height:22px;opacity:{{ calNav.op }};transform:{{ calNav.tfL }};transition:{{ calNav.tr }}">{{ calMonthLabel }}</span><div onClick="{{ calNext }}" style="width:40px;height:40px;border-radius:999px;background:#fff;border:1px solid rgb(237,237,241);box-sizing:border-box;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:{{ calNav.nextOp }};transition:opacity .2s,transform .15s" style-active="transform:scale(.9)"><div style="width:7px;height:7px;border-top:1.5px solid rgb(6,28,63);border-right:1.5px solid rgb(6,28,63);transform:translateX(1.5px) rotate(-135deg)"></div></div></div><div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;opacity:{{ calNav.op }};transform:{{ calNav.tf }};transition:{{ calNav.tr }}">
+    <sc-for list="{{ weekdays }}" as="w" hint-placeholder-count="7"><span style="text-align:center;font-size:12px;line-height:16px;color:rgb(72,102,131)">{{ w }}</span></sc-for>
+    <sc-for list="{{ calCells }}" as="c" hint-placeholder-count="35">
+      <div onClick="{{ c.onTap }}" style="height: 44px; border-radius: 12px; background: {{ c.bg }}; display: flex; align-items: center; justify-content: center; font-size: 14px; line-height: 22px; font-weight: {{ c.fw }}; color: {{ c.fg }}; opacity: {{ c.op }}; cursor: {{ c.cur }}; transition: background .2s,transform .15s" style-active="transform:scale(.92)">{{ c.label }}</div>
+    </sc-for>
+  </div>
+  
+</div>
+
+<!-- TOAST -->
+<div style="position:absolute;left:50%;bottom:44px;z-index:450;transform:{{ toastUI.tf }};opacity:{{ toastUI.op }};transition:opacity .25s,transform .35s cubic-bezier(.32,.72,0,1);pointer-events:none;background:rgb(6,28,63);color:#fff;font-size:14px;line-height:22px;padding:10px 18px;border-radius:999px;white-space:nowrap;box-shadow:0 8px 24px rgba(6,28,63,.25)">{{ toastUI.msg }}</div>
+<div style="position:absolute;left:134px;bottom:8px;width:134px;height:5px;border-radius:3px;background:#000;z-index:460;pointer-events:none"></div>
+
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;transition&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;push&quot;, &quot;fade&quot;, &quot;none&quot;], &quot;default&quot;: &quot;push&quot;, &quot;tsType&quot;: &quot;'push'|'fade'|'none'&quot;, &quot;section&quot;: &quot;Prototype&quot;}, &quot;bezel&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Prototype&quot;}, &quot;flowMap&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Prototype&quot;}}">
+const SCREENS = ['home','menu','spec','doc','dt','confirm','booked'];
+const WD = ['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
+const WDN = ['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+const SPECS = ['אורולוגיה','אורתופדיה','אף אוזן גרון','אנדוקרינולוגיה','גינקולוגיה','גסטרואנטרולוגיה','המטולוגיה','כירורגיה','מרפאת כאב','נוירולוגיה','נפרולוגיה','סוכרת','פריודונטיה','עור','עיניים','פלסטיקה','פרוקטולוגיה','צילומי רנטגן','ייעוץ תזונה','קרדיולוגיה','ראומטולוגיה','ריאות'];
+const VARDIA = ['ורדיה - רופאים עצמאיים - חיפה','ורדיה 12, חיפה','04-8807514'];
+const HADAR = ['מרפאת הדר - חיפה','שדרות הרצל 45, חיפה','04-8664120'];
+const KH = ['מרפאת קריית חיים - חיפה','אח״י אילת 61, חיפה','04-8410235'];
+const DOCS = [
+  ['cohen','ד״ר רונית כהן','woman',7,VARDIA],['levi','ד״ר אלון לוי','man',3,HADAR],['avraham','ד״ר מיכל אברהם','woman',6,KH],
+  ['mizrahi','ד״ר יוסי מזרחי','man',9,VARDIA],['friedman','ד״ר נועה פרידמן','woman',10,HADAR],['golan','ד״ר שירה גולן','woman',11,KH],
+  ['biton','ד״ר אמיר ביטון','man',13,VARDIA],['shemesh','ד״ר אורית שמש','woman',14,HADAR],['ron','ד״ר אבי רון','man',15,KH]
+].map(([id,name,gender,next,c],i)=>({id,i,name,gender,next,clinic:c[0],addr:c[1],phone:c[2],nearby:c===KH,initial:gender==='man'?'ז':'נ',short:'ד״ר '+name.split(' ')[2]}));
+const DOC = Object.fromEntries(DOCS.map(d=>[d.id,d]));
+const CITIES = [['חיפה'],
+  ["תל אביב-יפו","מרפאת דיזנגוף - תל אביב","דיזנגוף 112, תל אביב","03-5271400"],
+  ["ירושלים","מרפאת רמות - ירושלים","שדרות גולדה מאיר 3, ירושלים","02-5864210"],
+  ["באר שבע","מרפאת העיר העתיקה - באר שבע","הרצל 40, באר שבע","08-6230155"],
+  ["ראשון לציון","מרפאת רוטשילד - ראשון לציון","רוטשילד 60, ראשון לציון","03-9417720"],
+  ["פתח תקווה","מרפאת קריית מטלון - פתח תקווה","החרושת 9, פתח תקווה","03-9301180"],
+  ["אשדוד","מרפאת רובע ג׳ - אשדוד","שדרות הרצל 22, אשדוד","08-8562340"],
+  ["נתניה","מרפאת שער העיר - נתניה","הרצל 51, נתניה","09-8608870"],
+  ["חולון","מרפאת סוקולוב - חולון","סוקולוב 75, חולון","03-5022610"],
+  ["בני ברק","מרפאת רבי עקיבא - בני ברק","רבי עקיבא 140, בני ברק","03-5772030"],
+  ["רמת גן","מרפאת הבורסה - רמת גן","ז׳בוטינסקי 35, רמת גן","03-7518840"],
+  ["אשקלון","מרפאת אפרידר - אשקלון","שדרות בן גוריון 4, אשקלון","08-6722190"],
+  ["רחובות","מרפאת הרצל - רחובות","הרצל 180, רחובות","08-9391260"],
+  ["נצרת","מרפאת פאולוס השישי - נצרת","פאולוס השישי 70, נצרת","04-6087730"]];
+const cityDocs = city => {
+  const ci = CITIES.findIndex(c=>c[0]===city);
+  if (ci<=0) return DOCS;
+  const [,clinic,addr,phone] = CITIES[ci];
+  const own = DOCS.filter((d,i)=>(i+ci)%2===0 && !d.nearby).slice(0,4).map(d=>({...d, clinic, addr, phone, nearby:false}));
+  return [...own, ...DOCS.filter(d=>d.nearby)];
+};
+const dow = d => new Date(2026,11,d).getDay();
+const hsh = (a,b,c) => (((a*73856093)^(b*19349663)^(c*83492791))>>>0);
+const GROUPS = [
+  ['בוקר',['10:00','10:20','10:40','11:10','11:30','11:50']],
+  ['אחר הצהריים',['14:40','15:20','16:00','16:40','17:10','17:40']],
+  ['ערב',['18:00','18:20','18:40','19:10','19:30','19:50']]];
+const GROUPS_DATE = [
+  ['בוקר',['08:30','09:20','10:00','10:40','11:10','11:50'],['levi','avraham','cohen','levi','avraham','cohen']],
+  ['אחר הצהריים',['14:00','14:40','15:20','16:00','16:40','17:20'],['levi','cohen','avraham','levi','cohen','avraham']],
+  ['ערב',['18:00','18:20','18:40','19:10','19:30','19:50'],['cohen','levi','avraham','cohen','levi','avraham']]];
+const CATS = [
+  ['IconServiceFamilyMedicine','רפואת משפחה וילדים'],['IconServiceStethoscope','רפואה יועצת',true],
+  ['IconServiceBloodTest','בדיקת דם'],['IconServiceNurse','אחיות'],
+  ['IconServicePharmacy','בית מרקחת'],['IconServiceVaccines','חיסונים'],
+  ['IconServiceComplementary','כללית רפואה משלימה'],['IconServiceAesthetics','כללית אסתטיקה']];
+const DAYS = Array.from({length:88},(_,i)=>i+3);
+const MONTHS = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+const toDate = n => new Date(2026,11,n);
+const monthIdx = n => { const t = toDate(n); return (t.getFullYear()-2026)*12 + t.getMonth() - 11; };
+const monthLabel = mi => { const t = new Date(2026,11+mi,1); return MONTHS[t.getMonth()]+' '+t.getFullYear(); };
+const nOf = (mi,k) => Math.round((new Date(2026,11+mi,k) - new Date(2026,11,1))/864e5)+1;
+const stripWin = sel => { const st = sel > 16 ? Math.min(sel, 77) : 3; return DAYS.filter(d => d >= st && d < st + 14); };
+const EASE = 'cubic-bezier(.32,.72,0,1)';
+const NAVY='rgb(6,28,63)', SEC='rgb(72,102,131)', TINT='rgb(238,249,254)', PRI='rgb(0,106,158)';
+
+const docAvail = (doc,d) => dow(d)!==6 && d>=doc.next && (d===doc.next || hsh(d,doc.i,1)%5!==0);
+const dateAvail = d => dow(d)!==6 && (d<=8 || hsh(d,0,2)%6!==0);
+
+class Component extends DCLogic {
+  state = { stack:['home'], anim:[], menuTab:'new', menuIn:true, spec:'עור', specQuery:'', searchFocus:false,
+    docMode:'doctor', docIn:true, nearby:true, city:'חיפה', cityOpen:false, docId:'cohen', dayDt:7, dayDate:7, dtIn:true, slotSel:null,
+    booking:null, sending:false, bookedIn:false, scrolled:{}, sheet:null, toast:null, toastOn:false, made:[], flash:null, scale:1 };
+  refs = Object.fromEntries([...SCREENS,'stripDt','stripDate'].map(k=>[k,React.createRef()]));
+  onScroll = Object.fromEntries(SCREENS.map(k=>[k, e => { const v = e.currentTarget.scrollTop > 4; if (!!this.state.scrolled[k] !== v) this.setState(s=>({scrolled:{...s.scrolled,[k]:v}})); }]));
+
+  componentDidMount(){ this.fit(); this._r = () => this.fit(); window.addEventListener('resize', this._r); }
+  componentWillUnmount(){ window.removeEventListener('resize', this._r); clearTimeout(this._tt); }
+  fit(){ const s = Math.min(1, (window.innerHeight - 48) / 898); this.setState({scale: Math.max(.5, s)}); }
+
+  docById(id){ return cityDocs(this.state.city).find(d=>d.id===id) || DOC[id]; }
+  top(){ const st = this.state.stack; return st[st.length-1]; }
+  resetScroll(n){ const r = this.refs[n] && this.refs[n].current; if (r) r.scrollTop = 0; }
+  push(n, extra={}){ this.resetScroll(n); const t = this.top(); this.setState(s=>({...extra, stack:[...s.stack,n], anim:[t,n]})); }
+  back = () => { const st = this.state.stack; if (st.length<2) return; this.setState({stack:st.slice(0,-1), anim:[st[st.length-1], st[st.length-2]]}); };
+  popTo(n){ const st = this.state.stack; const i = st.indexOf(n); if (i<0) return; this.setState({stack:st.slice(0,i+1), anim:[this.top(), n]}); }
+  goHome = () => { const t = this.top(); this.setState({stack:['home'], anim:[t,'home']}); setTimeout(()=>this.setState({bookedIn:false, flash:null}), 2400); };
+  jump(n){
+    const full = ['home','menu','spec','doc','dt','confirm','booked'];
+    const stack = full.slice(0, full.indexOf(n)+1);
+    const extra = {};
+    if (!this.state.booking && (n==='confirm'||n==='booked')) extra.booking = {docId:'cohen', spec:this.state.spec, day:7, time:'10:00'};
+    if (n==='dt') { extra.slotSel = null; }
+    stack.forEach(k=>this.resetScroll(k));
+    this.setState({...extra, stack, anim:[this.top(), n], sending:false, bookedIn:false}, () => { if (n==='booked') setTimeout(()=>this.setState({bookedIn:true}), 280); });
+  }
+  calGo(dir){
+    const cm = this.state.calMonth || 0, nm = cm + dir;
+    if (nm<0 || nm>2 || (this.state.calPhase && this.state.calPhase!=='in')) return;
+    this.setState({calPhase:'out', calDir:dir});
+    setTimeout(() => { this.setState({calMonth:nm, calPhase:'pre'}); requestAnimationFrame(() => requestAnimationFrame(() => this.setState({calPhase:'in'}))); }, 190);
+  }
+  toast(msg){ clearTimeout(this._tt); this.setState({toast:msg, toastOn:true}); this._tt = setTimeout(()=>this.setState({toastOn:false}), 1800); }
+  replay(key){ this.setState({[key]:false}, ()=> setTimeout(()=>this.setState({[key]:true}), 30)); }
+
+  pickDoctor(doc){
+    this.push('dt', {docId:doc.id, dayDt:doc.next, slotSel:null});
+    const strip = this.refs.stripDt.current; if (strip) { strip.style.scrollBehavior='auto'; strip.scrollLeft = 0; strip.style.scrollBehavior=''; }
+  }
+  pickSlot(docId, day, time, key){
+    if (this.state.slotSel) return;
+    this.setState({slotSel:key});
+    setTimeout(()=>{ this.push('confirm', {booking:{docId, doc:this.docById(docId), spec:this.state.spec, day, time}, sending:false}); setTimeout(()=>this.setState({slotSel:null}), 500); }, 260);
+  }
+  setDay(which, d){
+    this.setState(which==='dt' ? {dayDt:d} : {dayDate:d});
+    this.replay(which==='dt' ? 'dtIn' : 'docIn');
+    requestAnimationFrame(()=>{
+      const strip = this.refs[which==='dt'?'stripDt':'stripDate'].current; if (!strip) return;
+      const chip = strip.querySelector('[data-day="'+d+'"]'); if (!chip) return;
+      const a = strip.getBoundingClientRect(), b = chip.getBoundingClientRect();
+      const sc = this.state.scale || 1;
+      strip.scrollBy({left: ((b.left + b.width/2) - (a.left + a.width/2)) / sc});
+    });
+  }
+  confirmBooking = () => {
+    if (this.state.sending) return;
+    this.setState({sending:true});
+    setTimeout(()=>{
+      const b = this.state.booking;
+      this.push('booked', {sending:false, bookedIn:false, made:[{...b, key:Date.now()}, ...this.state.made], flash:Date.now()});
+      setTimeout(()=>this.setState({bookedIn:true}), 260);
+    }, 1200);
+  };
+
+  dayChip(d, avail, sel, onPick){
+    const st = !avail ? 'un' : sel ? 'sel' : 'av';
+    return { d, label:String(toDate(d).getDate()), wd:WD[dow(d)],
+      bg: st==='sel'?PRI: st==='av'?TINT:'#fff', ring: st==='un'?'inset 0 0 0 1px rgb(237,237,241)':'none',
+      fg: st==='sel'?'#fff': st==='av'?NAVY:SEC, fg2: st==='sel'?'#fff':SEC, fw: st==='un'?400:700, op: st==='un'?.6:1,
+      cur: avail?'pointer':'default', onTap: () => avail && !sel && onPick(d) };
+  }
+  fmt(b){ const d = b.day, t = toDate(d), dm = t.getDate(), mo = t.getMonth(); return { long:`יום ${WDN[dow(d)]}, ${dm} ב${MONTHS[mo]} ב-${b.time}`, note:`תאריך התור ${String(dm).padStart(2,'0')}.${String(mo+1).padStart(2,'0')}.${t.getFullYear()}, יום ${WDN[dow(d)]}, ${b.time}` }; }
+
+  renderVals(){
+    const s = this.state, p = this.props;
+    const mode = p.transition ?? 'push';
+    const top = this.top();
+    const S = {};
+    SCREENS.forEach(n => {
+      const idx = s.stack.indexOf(n), isTop = n===top, an = s.anim.includes(n);
+      let tf='none', op=1, tr='none';
+      if (mode==='push') { tf = isTop?'translateX(0%)': idx>=0?'translateX(30%)':'translateX(-100%)'; if (an) tr = `transform 440ms ${EASE}`; }
+      else if (mode==='fade') { op = isTop?1:0; tf = isTop?'scale(1)':'scale(.98)'; if (an) tr = 'opacity 260ms ease, transform 260ms ease'; }
+      else { op = isTop?1:0; }
+      S[n] = { tf, op, tr, z: idx>=0 ? 10+idx : 100, pe: isTop?'auto':'none', vis: (idx>=0||an)?'visible':'hidden',
+        hd: 'none' };
+    });
+
+    const t = msg => () => this.toast(msg);
+    const soon = 'לא חלק מהאב-טיפוס הזה';
+
+    // home notes
+    const made = s.made.map((b,i) => { const f = this.fmt(b); return { title:`יש לך תור ל${b.spec} במרפאה`, details:f.note, action:'לעדכון התור', onAction:t(soon),
+      ring: (i===0 && s.flash && top==='home') ? '0 0 0 3px rgb(176,224,64)' : '0 0 0 0 rgba(176,224,64,0)', isAppt:true }; });
+    const base = [
+      { title:'תוצאות בדיקת הדם שלך זמינות', details:'הבדיקה בוצעה ב-10.09.2026, 08:15', action:'לצפייה בתוצאות', onAction:t(soon), ring:'0 0 0 0 rgba(0,0,0,0)' },
+      { title:'יש לך תור לעור במרפאה', details:'תאריך התור 17.09.2026, יום חמישי, 16:20', action:'לעדכון התור', onAction:t(soon), ring:'0 0 0 0 rgba(0,0,0,0)', isAppt:true }];
+    const notes = [...made, ...base];
+
+    // specialties
+    const q = s.specQuery.trim();
+    const specArr = SPECS.filter(x => !q || x.includes(q));
+    const specList = specArr.map((label,i) => ({ label, bd: i===specArr.length-1 ? '1px solid transparent' : '1px solid rgb(237,237,241)', onTap: () => this.push('doc', {spec:label, docMode:'doctor', docIn:true, dayDate:7}) }));
+
+    // doctors
+    const docArr = cityDocs(s.city).filter(d => s.nearby || !d.nearby);
+    const doctors = docArr.map((d,i) => ({ ...d, bd: i===docArr.length-1 ? '1px solid transparent' : '1px solid rgb(237,237,241)', nextLabel:`${WD[dow(d.next)]} ${d.next}.12`, onTap: () => this.pickDoctor(d) }));
+    const daysDate = stripWin(s.dayDate).map(d => this.dayChip(d, dateAvail(d), d===s.dayDate, x => this.setDay('date', x)));
+    const dd = s.dayDate, dwd = dow(dd);
+    const slotsDate = GROUPS_DATE.filter((g,gi)=> dwd!==5 || gi===0).map((g,gi) => ({ label:g[0],
+      slots: g[1].map((time,i)=>({time, docId:g[2][i], i})).filter(x => (s.nearby || !this.docById(x.docId).nearby) && (dd===7 || hsh(dd,x.i+gi*10,3)%4!==0)).map(x => {
+        const key = 'date-'+dd+'-'+x.time, sel = s.slotSel===key;
+        return { time:x.time, doc:DOC[x.docId].short, bg: sel?PRI:TINT, fg: sel?'#fff':NAVY, fg2: sel?'#fff':SEC, onTap: () => this.pickSlot(x.docId, dd, x.time, key) };
+      }) })).filter(g => g.slots.length);
+
+    // date & time
+    const dtDoc = this.docById(s.docId);
+    const daysDt = stripWin(s.dayDt).map(d => this.dayChip(d, docAvail(dtDoc,d), d===s.dayDt, x => this.setDay('dt', x)));
+    const dt = s.dayDt, dtw = dow(dt);
+    const slotsDt = GROUPS.filter((g,gi)=> dtw!==5 || gi===0).map((g,gi) => ({ label:g[0],
+      slots: g[1].map((time,i)=>({time,i})).filter(x => dt===dtDoc.next || hsh(dt,x.i+gi*10,dtDoc.i)%4!==0).map(x => {
+        const key = 'dt-'+dt+'-'+x.time, sel = s.slotSel===key;
+        return { time:x.time, bg: sel?PRI:TINT, fg: sel?'#fff':NAVY, onTap: () => this.pickSlot(dtDoc.id, dt, x.time, key) };
+      }) })).filter(g => g.slots.length);
+
+    // booking summary
+    const b = s.booking || {docId:'cohen', spec:s.spec, day:7, time:'10:00'};
+    const bdoc = b.doc || DOC[b.docId]; const f = this.fmt(b);
+    const bk = { doc:bdoc, spec:b.spec };
+    const confirmRows = [
+      { label:'תאריך ושעה', value:f.long },
+      { label:'מקום', value:bdoc.clinic, extra:bdoc.addr, hasExtra:true },
+      { label:'טלפון', value:bdoc.phone, hasLink:true, onLink:t('מספר הטלפון הועתק') },
+      { label:'מטופל/ת', value:"בלז'ימה" }];
+    const bookedRows = [
+      { label:'תאריך ושעה', value:f.long },
+      { label:'מקום', value:bdoc.clinic, extra:bdoc.addr, hasExtra:true, hasLink:true, onLink:t('הכתובת הועתקה') },
+      { label:'טלפון', value:bdoc.phone, hasLink:false },
+      { label:'מטופל/ת', value:"בלז'ימה", hasLink:false }];
+    const bi = s.bookedIn;
+    const bkAnim = { badge: bi?'scale(1)':'scale(.3)', bop: bi?1:0, check: bi?'scale(1)':'scale(0)', op: bi?1:0, ty: bi?'translateY(0)':'translateY(14px)' };
+
+    // calendar sheet
+    const which = s.sheet;
+    const cm = s.calMonth || 0, cFirst = new Date(2026,11+cm,1), cLen = new Date(2026,12+cm,0).getDate();
+    const calCells = [...Array(cFirst.getDay()).fill(null),...Array.from({length:cLen},(_,i)=>nOf(cm,i+1))].map(d => {
+      if (!d) return { label:'', bg:'transparent', fg:NAVY, fw:400, op:0, cur:'default', onTap:()=>{} };
+      const avail = d>=3 && d<=90 && (which==='dt' ? docAvail(dtDoc,d) : dateAvail(d));
+      const sel = d === (which==='dt' ? s.dayDt : s.dayDate);
+      return { label:String(toDate(d).getDate()), bg: sel?PRI: avail?TINT:'transparent', fg: sel?'#fff': avail?NAVY:SEC, fw: avail?700:400, op: avail?1:.45, cur: avail?'pointer':'default',
+        onTap: () => { if (!avail) return; this.setState({sheet:null}); this.setDay(which, d); } };
+    });
+
+    const sc = s.scale, bez = p.bezel ?? true;
+    const flowLabels = ['Home','Booking menu','Choosing a specialty','Choosing a doctor','Choosing date & time','Confirm appointment','Appointment booked'];
+
+    return {
+      S, refs:this.refs, onScroll:this.onScroll, back:this.back, goHome:this.goHome,
+      scale: sc, phoneW: Math.round(402*sc + (bez?24*sc:0)), phoneH: Math.round(874*sc + (bez?24*sc:0)),
+      radius: bez?56:0,
+      bezel: bez ? '0 0 0 11px #0d1017, 0 0 0 12px #2b2f38, 0 30px 70px rgba(6,28,63,.28)' : '0 10px 40px rgba(6,28,63,.15)',
+      showMap: p.flowMap ?? true,
+      flowMap: SCREENS.map((k,i)=>({ n:String(i+1).padStart(2,'0'), label:flowLabels[i], bg: k===top?'#fff':'transparent', fg: k===top?NAVY:SEC, fw: k===top?700:400, go:()=>this.jump(k) })),
+      toastAI:t('חיפוש חכם יגיע בקרוב'), toastMenu:t(soon), toastFile:t(soon), toastSoon:t(soon), toastFilter:t(soon), toastMore:t(soon),
+      city: s.city, toggleCity: () => this.setState({cityOpen:!s.cityOpen}), closeCity: () => this.setState({cityOpen:false}),
+      cityChip: { bg: s.cityOpen?TINT:'#fff', ring: s.cityOpen?'inset 0 0 0 1px rgb(204,239,252)':'inset 0 0 0 1px rgb(237,237,241)', chev: s.cityOpen?'translateY(1px) rotate(135deg)':'translateY(-2px) rotate(-45deg)' },
+      cityPop: { op: s.cityOpen?1:0, tf: s.cityOpen?'translateY(0) scale(1)':'translateY(-6px) scale(.96)', pe: s.cityOpen?'auto':'none' },
+      cityList: CITIES.map(([label]) => ({ label, fw: label===s.city?700:400, check: label===s.city?1:0, bg: label===s.city?TINT:'transparent',
+        onTap: () => { this.setState({cityOpen:false}); if (label!==s.city) { this.setState({city:label}); this.replay('docIn'); } } })),
+      toastShare:t('קישור לתור הועתק'), toastUpdate:t(soon),
+      cancelBooking: () => { this.setState(st=>({made:st.made.slice(1)})); this.goHome(); setTimeout(()=>this.toast('התור בוטל'), 450); },
+      goMenu: () => this.push('menu', {menuTab:'new', menuIn:true}),
+      notes, notesTitle:`יש לך ${notes.length} הודעות`, appts: notes.filter(n=>n.isAppt),
+      categories: CATS.map(([icon,label,live]) => ({ icon, label, onTap: live ? () => this.push('spec', {specQuery:''}) : t(soon) })),
+      menuSeg: { tf: s.menuTab==='new'?'translateX(0)':'translateX(100%)', fwL: s.menuTab==='new'?700:400, fwR: s.menuTab==='new'?400:700,
+        left: () => { if (s.menuTab!=='new') { this.setState({menuTab:'new'}); this.replay('menuIn'); } },
+        right: () => { if (s.menuTab!=='exist') { this.setState({menuTab:'exist'}); this.replay('menuIn'); } },
+        gridD: s.menuTab==='new'?'block':'none', existD: s.menuTab==='new'?'none':'flex',
+        op: s.menuIn?1:0, ty: s.menuIn?'translateY(0)':'translateY(10px)' },
+      specQuery: s.specQuery, onSpecQuery: e => this.setState({specQuery:e.target.value}),
+      onSearchFocus: () => this.setState({searchFocus:true}), onSearchBlur: () => this.setState({searchFocus:false}),
+      searchRing: s.searchFocus ? 'inset 0 0 0 1.5px rgb(0,125,186)' : 'inset 0 0 0 1px rgb(237,237,241)',
+      specList, specEmpty: specList.length===0,
+      spec: s.spec, specLabel: 'מקצוע: ' + s.spec,
+      docSeg: { tf: s.docMode==='doctor'?'translateX(100%)':'translateX(0)', fwR: s.docMode==='doctor'?700:400, fwL: s.docMode==='doctor'?400:700,
+        right: () => { if (s.docMode!=='doctor') { this.setState({docMode:'doctor'}); this.replay('docIn'); } },
+        left: () => { if (s.docMode!=='date') { this.setState({docMode:'date'}); this.replay('docIn'); } },
+        docD: s.docMode==='doctor'?'flex':'none', dateD: s.docMode==='doctor'?'none':'flex',
+        op: s.docIn?1:0, ty: s.docIn?'translateY(0)':'translateY(10px)' },
+      nearbyChip: { bg: s.nearby?TINT:'#fff', ring: s.nearby?'none':'inset 0 0 0 1px rgb(237,237,241)', fw: s.nearby?700:400, cw: s.nearby?10:0 },
+      toggleNearby: () => { this.setState({nearby:!s.nearby}); this.replay('docIn'); },
+      doctors, daysDate, slotsDate, openSheetDate: () => this.setState({sheet:'date', calMonth:monthIdx(s.dayDate)}), monthDate: monthLabel(monthIdx(s.dayDate)),
+      dtDoc, daysDt, slotsDt, openSheetDt: () => this.setState({sheet:'dt', calMonth:monthIdx(s.dayDt)}), monthDt: monthLabel(monthIdx(s.dayDt)),
+      dtPanel: { op: s.dtIn?1:0, ty: s.dtIn?'translateY(0)':'translateY(8px)' },
+      bk, confirmRows, bookedRows, bkAnim,
+      confirmBooking: this.confirmBooking, sending: s.sending, notSending: !s.sending,
+      confirmLabel: s.sending ? 'מאשרים…' : 'אישור וזימון תור', sendOp: s.sending ? .6 : 1,
+      spinner: React.createElement('span', { style:{ position:'absolute', left:18, top:20, width:16, height:16, boxSizing:'border-box', border:'2px solid rgba(255,255,255,.35)', borderTopColor:'#fff', borderRadius:'50%', animation:'clspin .8s linear infinite' } }),
+      scrollLock: which ? 'hidden' : 'auto',
+      weekdays: WD, calCells, calMonthLabel: monthLabel(cm),
+      calPrev: () => this.calGo(-1), calNext: () => this.calGo(1),
+      calNav: (() => { const ph = s.calPhase || 'in', dir = s.calDir || 1;
+        const x = ph==='out' ? dir*28 : ph==='pre' ? -dir*28 : 0;
+        return { prevOp: cm>0?1:.35, nextOp: cm<2?1:.35, op: ph==='in'?1:0, tf:`translateX(${x}px)`, tfL:`translateX(${x/2}px)`,
+          tr: ph==='pre' ? 'none' : ph==='out' ? 'opacity .18s ease-in, transform .2s ease-in' : 'opacity .3s ease-out, transform .42s cubic-bezier(.32,.72,0,1)' }; })(), closeSheet: () => this.setState({sheet:null}),
+      sheetUI: { op: which?1:0, pe: which?'auto':'none', tf: which?'translateY(-50%) scale(1)':'translateY(-50%) scale(.94)' },
+      toastUI: { msg: s.toast || '', op: s.toastOn?1:0, tf: s.toastOn?'translate(-50%,0)':'translate(-50%,12px)' }
+    };
+  }
+}
+</script>
+</body>
+</html>
