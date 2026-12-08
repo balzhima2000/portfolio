@@ -1,27 +1,16 @@
 // Fullscreen viewer for the site's images (and Archive's looping videos).
 // Click a picture to see it full-size; arrows / ← → page through the others in
-// its group, ✕ / Escape / click-outside close. One shared script for every
-// page: case pages, Archive and Works.
-//
-// Groups: pictures inside the same .swiper-wrapper (a Works card) page through
-// each other only; everything else on the page is one group. Placeholders
-// (coming.png) and the Coming Soon card are skipped.
+// the page, ✕ / Escape / click-outside close. One shared script for every
+// page that shows it: case pages and Archive. (Works is left out on purpose:
+// a click on a Works card opens that project's case page.)
+// Placeholder images (coming.png) are skipped.
 (function () {
-  const SELECTOR = '.case-img, .archive-img, .archive-item video, .wc-thumb';
+  const SELECTOR = '.case-img, .archive-img, .archive-item video';
 
-  const all = Array.from(document.querySelectorAll(SELECTOR)).filter((el) =>
-    !(el.getAttribute('src') || '').includes('coming.png') &&
-    !el.closest('.under-construction'));
-  if (!all.length) return;
+  const items = Array.from(document.querySelectorAll(SELECTOR))
+    .filter((el) => !(el.getAttribute('src') || '').includes('coming.png'));
+  if (!items.length) return;
 
-  const groups = new Map();
-  all.forEach((el) => {
-    const key = el.closest('.swiper-wrapper') || document.body;
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(el);
-  });
-
-  let items = [];
   let current = 0;
 
   const overlay = document.createElement('div');
@@ -100,12 +89,10 @@
     }
   }
 
-  function open(group, index) {
-    items = group;
-    // A single picture has nothing to page through, so hide the arrows.
-    const many = items.length > 1;
-    prev.style.display = many ? '' : 'none';
-    next.style.display = many ? '' : 'none';
+  // A single picture has nothing to page through, so hide the arrows.
+  if (items.length < 2) { prev.style.display = 'none'; next.style.display = 'none'; }
+
+  function open(index) {
     show(index);
     overlay.style.display = 'flex';
   }
@@ -116,15 +103,9 @@
     vid.removeAttribute('src');
   }
 
-  groups.forEach((group) => {
-    group.forEach((el, i) => {
-      el.style.cursor = 'pointer';
-      el.addEventListener('click', (e) => {
-        // On Works the whole card links to the case; a photo opens the viewer.
-        e.stopPropagation();
-        open(group, i);
-      });
-    });
+  items.forEach((el, i) => {
+    el.style.cursor = 'pointer';
+    el.addEventListener('click', () => open(i));
   });
 
   prev.addEventListener('click', (e) => { e.stopPropagation(); show((current - 1 + items.length) % items.length); });
