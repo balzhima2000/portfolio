@@ -60,7 +60,7 @@
     #lightbox .lb-prev { left: 40px; }
     #lightbox .lb-next { right: 40px; }
     #lightbox .lb-close {
-      top: 23px; right: 25px; width: 36px; height: 44px; border-radius: 18px;
+      top: 23px; right: 31px; width: 30px; height: 44px; border-radius: 15px;
     }
     @media (max-width: 600px) {
       #lightbox .lb-prev { left: 8px; }
@@ -85,7 +85,7 @@
 
   const prev  = button('lb-arrow lb-prev', 'Previous image', icon('M15.7 12 10 25.4l5.7 13.4', 26, 51));
   const next  = button('lb-arrow lb-next', 'Next image',     icon('M10 12l5.7 13.4L10 38.8', 26, 51));
-  const close = button('lb-close', 'Close',                  icon('M10 12l16 20M26 12 10 32', 36, 44));
+  const close = button('lb-close', 'Close',                  icon('M10 12l10 20M20 12 10 32', 30, 44));
 
   overlay.append(prev, img, vid, next, close);
   document.body.appendChild(overlay);
