@@ -39,32 +39,53 @@
   vid.muted = true;
   vid.playsInline = true;
 
-  const btnStyle = {
-    position: 'absolute', top: '50%', transform: 'translateY(-50%)',
-    background: 'none', border: 'none', color: '#fff',
-    fontSize: '32px', cursor: 'pointer', padding: '20px', opacity: '0.6',
-    fontFamily: 'inherit', lineHeight: '1',
-  };
+  // Controls follow the viewer design in Figma (Portfolio Page | Clalit Case
+  // Study, "Desktop - 1"): thin chevrons and a thin ✕, with a soft rounded
+  // plate behind each on hover. Styles go in one <style> so :hover works.
+  const css = document.createElement('style');
+  css.textContent = `
+    #lightbox .lb-btn {
+      position: absolute; display: block; padding: 0; margin: 0;
+      border: 0; background: transparent; color: #fff; cursor: pointer;
+      transition: background-color .15s ease;
+    }
+    #lightbox .lb-btn svg { display: block; }
+    #lightbox .lb-btn:hover, #lightbox .lb-btn:focus-visible {
+      background: rgba(255,255,255,0.15); outline: none;
+    }
+    #lightbox .lb-arrow {
+      top: 50%; transform: translateY(-50%);
+      width: 26px; height: 51px; border-radius: 13px;
+    }
+    #lightbox .lb-prev { left: 40px; }
+    #lightbox .lb-next { right: 40px; }
+    #lightbox .lb-close {
+      top: 23px; right: 25px; width: 36px; height: 44px; border-radius: 18px;
+    }
+    @media (max-width: 600px) {
+      #lightbox .lb-prev { left: 8px; }
+      #lightbox .lb-next { right: 8px; }
+      #lightbox .lb-close { top: 12px; right: 12px; }
+    }
+  `;
+  document.head.appendChild(css);
 
-  const prev = document.createElement('button');
-  prev.textContent = '←';
-  prev.setAttribute('aria-label', 'Previous image');
-  Object.assign(prev.style, { ...btnStyle, left: '20px' });
+  const icon = (d, w, h) =>
+    `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none" aria-hidden="true">` +
+    `<path d="${d}" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
-  const next = document.createElement('button');
-  next.textContent = '→';
-  next.setAttribute('aria-label', 'Next image');
-  Object.assign(next.style, { ...btnStyle, right: '20px' });
+  function button(cls, label, svg) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'lb-btn ' + cls;
+    b.setAttribute('aria-label', label);
+    b.innerHTML = svg;
+    return b;
+  }
 
-  const close = document.createElement('button');
-  close.textContent = '✕';
-  close.setAttribute('aria-label', 'Close');
-  Object.assign(close.style, {
-    position: 'absolute', top: '20px', right: '20px',
-    background: 'none', border: 'none', color: '#fff',
-    fontSize: '20px', cursor: 'pointer', opacity: '0.6', lineHeight: '1',
-    fontFamily: 'inherit',
-  });
+  const prev  = button('lb-arrow lb-prev', 'Previous image', icon('M15.7 12 10 25.4l5.7 13.4', 26, 51));
+  const next  = button('lb-arrow lb-next', 'Next image',     icon('M10 12l5.7 13.4L10 38.8', 26, 51));
+  const close = button('lb-close', 'Close',                  icon('M10 12l16 20M26 12 10 32', 36, 44));
 
   overlay.append(prev, img, vid, next, close);
   document.body.appendChild(overlay);
