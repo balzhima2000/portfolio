@@ -632,7 +632,7 @@ class Component extends DCLogic {
 
     // home notes
     const made = s.made.map((b,i) => { const f = this.fmt(b); return { title:`יש לך תור ל${b.spec} במרפאה`, details:f.note, action:'לעדכון התור', onAction:t(soon),
-      ring: (i===0 && s.flash && top==='home') ? '0 0 0 3px rgb(176,224,64)' : '0 0 0 0 rgba(176,224,64,0)', isAppt:true }; });
+      ring: 'none', isAppt:true }; });
     const base = [
       { title:'תוצאות בדיקת הדם שלך זמינות', details:'הבדיקה בוצעה ב-10.09.2026, 08:15', action:'לצפייה בתוצאות', onAction:t(soon), ring:'0 0 0 0 rgba(0,0,0,0)' },
       { title:'יש לך תור לעור במרפאה', details:'תאריך התור 17.09.2026, יום חמישי, 16:20', action:'לעדכון התור', onAction:t(soon), ring:'0 0 0 0 rgba(0,0,0,0)', isAppt:true }];
