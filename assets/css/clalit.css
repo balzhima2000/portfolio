@@ -44,6 +44,8 @@
 .c-status { display: inline-flex; align-items: center; gap: 6px; }
 .c-status-dot { width: 6px; height: 6px; border-radius: 50%; background: #e8a33d; flex: none; }
 .clalit .pill.c-status-pill { gap: 6px; }
+.c-try { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; }
+.c-try svg { flex: none; }
 .c-time { font-size: 10px; line-height: 1.2; letter-spacing: 0.04em; text-transform: uppercase; color: var(--c-muted); }
 
 /* dark phone-screen bands (2x PNG exports) */
