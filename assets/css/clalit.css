@@ -41,9 +41,7 @@
 .c-hero-lede { font-size: 22px; line-height: 1.4; font-weight: 400; }
 .c-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 360px; }
 .c-tags .pill { background: #f7f7f7; color: var(--c-muted); letter-spacing: 0.04em; }
-.c-status { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; line-height: 16px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--c-text); }
-.c-status-dot { width: 8px; height: 8px; border-radius: 50%; background: #f2a51a; flex: none; }
-.clalit .pill.c-status-pill { gap: 6px; text-transform: uppercase; letter-spacing: 0.04em; }
+.clalit .pill.c-status-pill { background: #f7f7f7; color: var(--c-muted); letter-spacing: 0.04em; }
 .c-time { font-size: 10px; line-height: 1.2; letter-spacing: 0.04em; text-transform: uppercase; color: var(--c-muted); }
 
 /* dark phone-screen bands (2x PNG exports) */
