@@ -578,31 +578,39 @@ a.nav-item.archive {
 }
 
 
+/* Exhibition wall (Figma: "Archive · layout options" → B). Each piece hangs on
+   the same 5-column grid as About, at its own scale (1–3 columns), with lots of
+   room between rows. Placement lives on each <figure> as custom properties:
+     --col / --span   which columns it covers
+     --row            which row it hangs in (set explicitly, so order in the
+                      HTML = numbering = order in the fullscreen viewer)
+     --dy             how far it drops below the row's top, in px at a 1440px
+                      wide window (scales with the window, like the images)
+     --w              optional fixed width at 1440, for small pieces (the logo)
+   Phones get one column instead: see the max-width: 809px block. */
 .archive-grid {
-  width: 100%;
-  counter-reset: grid;
-  columns: 4;
-  column-gap: calc(100vw / 20 + 30px);
-  grid-row-gap: 16px;
-  height: auto;
-}
-
-/*.archive-grid {
-  width: 100%;
+  --unit: calc((100vw - 2 * var(--pad)) / 1400);   /* 1px of the 1440 design */
   display: grid;
-  grid-template-columns: repeat(8, minmax(50px, 1fr));
-  gap: 40px 10px;
-  justify-content: center;
-  grid-auto-rows: minmax(0, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: var(--gap);
+  row-gap: calc(140 * var(--unit));
+  align-items: start;
+  width: 100%;
 }
-*/
 
 .archive-item {
+  grid-column: var(--col) / span var(--span);
+  grid-row: var(--row);
+  margin: 0;
+  margin-top: calc(var(--dy, 0) * var(--unit));
   display: flex;
   flex-direction: column;
-  place-self: start;
-  margin-bottom: 120px;
-  width: 100%;
+  min-width: 0;
+}
+
+.archive-item--small {
+  width: calc(var(--w) * var(--unit));
+  justify-self: center;
 }
 
 .archive-img{
@@ -619,18 +627,25 @@ a.nav-item.archive {
   cursor: pointer;
 }
 
-/*.archive-img:hover {
-  filter: brightness(0.8);
-  transition: filter 0.15s;
-}*/
-
-.archive-title {
-  font-size: 12px;
+/* "01  Poster": number in white, type in grey, under the piece */
+.archive-caption {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.3;
   color: var(--muted);
-  text-align: center;
-  margin-top: 5px;
-  height: fit-content;
-  order: 1;
+}
+
+.archive-caption span:first-child {
+  color: #ffffff;
+}
+
+/* The logo is narrower than its column: start its caption at the column edge,
+   like the others, rather than under the logo. */
+.archive-item--small .archive-caption {
+  width: max-content;
 }
 
 .footer.archive {
@@ -794,10 +809,6 @@ a.nav-item.archive {
 
 @media (max-width: 1199px) {
 
-  .archive-grid {
-    columns: 3;
-    grid-row-gap: 16px;
-  }
 
 
   .grid {
@@ -891,17 +902,33 @@ display: flex;
 
   /* ── ARCHIVE PAGE - RESPONSIVE ──────────────────────────────────────── */
 
+  /* One column on phones. The wall's rhythm carries over as width: pieces
+     that span 2–3 columns on desktop go full width, single-column pieces take
+     two thirds and alternate left / right. */
   .archive-grid {
-    columns: 2;
-    grid-row-gap: 16px;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 56px;
   }
 
   .archive-item {
-  display: flex;
-  flex-direction: column;
-  place-self: start;
-  margin-bottom: 60px;
-}
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 0;
+    width: 66%;
+  }
+
+  .archive-item:nth-child(even) {
+    justify-self: end;
+  }
+
+  .archive-item--wide {
+    width: 100%;
+  }
+
+  .archive-item--small {
+    width: 96px;
+    justify-self: center;
+  }
 
   /* ── WORKS PAGE - RESPONSIVE ──────────────────────────────────────── */
 
@@ -1040,4 +1067,31 @@ flex-direction: row;
     position: fixed;
     bottom: 40px;
   }
+}
+
+/* ── BLURRED LOADING PLACEHOLDERS ───────────────────────
+   img.lqip carries a tiny blurred copy of itself as an inline background
+   (written by tools/lqip.py). It shows while the real file downloads, then
+   assets/js/lqip.js plays a short blur-to-sharp step and removes it. */
+.lqip {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.networth-case .lqip {
+  background-position: top;
+}
+.lqip.is-sharpening {
+  animation: lqip-sharpen 0.7s cubic-bezier(0.2, 0.6, 0.3, 1) both;
+  clip-path: inset(0);
+}
+.lqip.is-loaded {
+  background-image: none !important;
+}
+@keyframes lqip-sharpen {
+  from { filter: blur(14px); }
+  to   { filter: blur(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lqip.is-sharpening { animation: none; }
 }
