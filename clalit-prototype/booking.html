@@ -699,7 +699,7 @@ class Component extends DCLogic {
       S, refs:this.refs, onScroll:this.onScroll, back:this.back, goHome:this.goHome,
       scale: sc, phoneW: Math.round(402*sc + (bez?24*sc:0)), phoneH: Math.round(874*sc + (bez?24*sc:0)),
       radius: bez?56:0,
-      bezel: bez ? '0 0 0 11px #0d1017, 0 0 0 12px #2b2f38, 0 30px 70px rgba(6,28,63,.28)' : '0 10px 40px rgba(6,28,63,.15)',
+      bezel: bez ? '0 0 0 11px #0d1017, 0 0 0 12px #2b2f38' : 'none',
       showMap: p.flowMap ?? true,
       flowMap: SCREENS.map((k,i)=>({ n:String(i+1).padStart(2,'0'), label:flowLabels[i], bg: k===top?'#fff':'transparent', fg: k===top?'#222222':'#939393', fw: k===top?500:400, go:()=>this.jump(k) })),
       toastAI:t('חיפוש חכם יגיע בקרוב'), toastMenu:t(soon), toastFile:t(soon), toastSoon:t(soon), toastFilter:t(soon), toastMore:t(soon),
