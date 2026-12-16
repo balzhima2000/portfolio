@@ -502,7 +502,7 @@ a.nav-item.archive {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   column-gap: var(--gap);
-  row-gap: calc(120 * var(--unit));
+  row-gap: calc(140 * var(--unit));
   align-items: start;
   width: 100%;
 }
@@ -520,22 +520,6 @@ a.nav-item.archive {
 .archive-item--small {
   width: calc(var(--w) * var(--unit));
   justify-self: center;
-}
-
-/* The third piece hangs in the first row, low enough that its top peeks
-   ~150px above the bottom of the window, so it's clear the wall goes on.
-   On very tall windows it stops around the bottom of the first poster. */
-.archive-item--peek {
-  margin-top: max(0px, min(calc(100vh - 250px), calc(700 * var(--unit))));
-}
-
-/* Pieces spanning 2–3 columns hang a little smaller than their span, so the
-   big ones don't overpower the single-column pieces. --s is the share of the
-   span they take (default 82%); --js says which side of the span they hang
-   on: start for pieces on the left edge, end for the right edge, else centre. */
-.archive-item--wide {
-  width: calc(100% * var(--s, 0.82));
-  justify-self: var(--js, center);
 }
 
 .archive-img{
