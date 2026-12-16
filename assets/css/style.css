@@ -496,6 +496,7 @@ a.nav-item.archive {
      --dy             how far it drops below the row's top, in px at a 1440px
                       wide window (scales with the window, like the images)
      --w              optional fixed width at 1440, for small pieces (the logo)
+     --as             vertical alignment in the row (start by default)
    Phones get one column instead: see the max-width: 809px block. */
 .archive-grid {
   --unit: calc((100vw - 2 * var(--pad)) / 1400);   /* 1px of the 1440 design */
@@ -512,6 +513,7 @@ a.nav-item.archive {
   grid-row: var(--row);
   margin: 0;
   margin-top: calc(var(--dy, 0) * var(--unit));
+  align-self: var(--as, start);
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -541,9 +543,10 @@ a.nav-item.archive {
   width: clamp(calc(340 * var(--unit)), calc((100vh - 240px - 60 * var(--unit)) * 0.71), calc(449 * var(--unit)));
 }
 
-/* Piece 03 fills the left of the first screen: it hangs beside the first
-   poster with their bottoms level, while piece 02 on the right hangs higher,
-   so the opening view is balanced left to right. */
+/* The two pieces either side of the first poster hang with their bottoms
+   level with it, so the opening view is symmetric. Further down, rows
+   alternate: a big centred piece between two singles, then two pieces on the
+   left and right edges. --as:center centres each piece in its row's height. */
 .archive-item--side {
   align-self: end;
 }
