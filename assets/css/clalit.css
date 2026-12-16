@@ -44,7 +44,7 @@
 .c-status { display: inline-flex; align-items: center; gap: 6px; }
 .c-status-dot { width: 6px; height: 6px; border-radius: 50%; background: #ffc61a; flex: none; }
 .clalit .pill.c-status-pill { gap: 6px; }
-.c-time { font-size: 10px; line-height: 1.2; letter-spacing: 0.04em; text-transform: uppercase; color: var(--c-muted); }
+.c-time { font-size: 12px; line-height: 1.2; letter-spacing: 0.04em; text-transform: uppercase; color: var(--c-muted); }
 
 /* dark phone-screen bands (2x PNG exports) */
 .c-figure { padding: 0 10px; }
