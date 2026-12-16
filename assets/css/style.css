@@ -531,12 +531,21 @@ a.nav-item.archive {
   justify-self: var(--js, center);
 }
 
-/* The first poster shrinks on short windows (down to 62% of its span) so the
-   row under it starts ~140px above the bottom of the window: the top of the
-   next poster shows, and it's clear the wall goes on. 1136/1600 is the
-   poster's width/height; 240px = top padding + the peek. */
+/* The first poster sits in the middle of the first screen (columns 2–4,
+   centred), between piece 03 on the left and piece 02 on the right. On short
+   windows it shrinks (from 449 down to 340 design px wide) so the row under
+   it starts ~140px above the bottom of the window: the top of the next
+   poster shows, and it's clear the wall goes on. 0.71 is the poster's
+   width/height (1136/1600); 240px = top padding + the peek. */
 .archive-item--fit {
-  width: clamp(calc(100% * 0.62), calc((100vh - 240px - 60 * var(--unit)) * 0.71), calc(100% * 0.82));
+  width: clamp(calc(340 * var(--unit)), calc((100vh - 240px - 60 * var(--unit)) * 0.71), calc(449 * var(--unit)));
+}
+
+/* Piece 03 fills the left of the first screen: it hangs beside the first
+   poster with their bottoms level, while piece 02 on the right hangs higher,
+   so the opening view is balanced left to right. */
+.archive-item--side {
+  align-self: end;
 }
 
 .archive-img{
