@@ -78,4 +78,45 @@
     const c = document.getElementById('harmonic-cursor-root');
     if (c) c.style.display = 'none';
   });
+  if (frame) {
+    if (frame.contentDocument && frame.contentDocument.readyState === 'complete' && frame.contentWindow.location.href !== 'about:blank') wireFrame();
+    frame.addEventListener('load', wireFrame);
+  }
+
+  // The wheel over the prototype frame would otherwise be lost to the page's
+  // smooth scroll: it stalls, then jumps natively and gets out of step. So the
+  // frame only keeps a wheel that one of the phone's own lists can still use,
+  // and hands every other one to the page.
+  function wireFrame() {
+    let win, doc;
+    try { win = frame.contentWindow; doc = frame.contentDocument; } catch (e) { return; }
+    if (!doc || doc.documentElement.dataset.wired) return;
+    doc.documentElement.dataset.wired = '1';
+
+    const canScroll = (el, dx, dy) => {
+      const cs = win.getComputedStyle(el);
+      if (Math.abs(dy) >= Math.abs(dx)) {
+        if (!/(auto|scroll)/.test(cs.overflowY) || el.scrollHeight <= el.clientHeight + 1) return false;
+        return dy > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0;
+      }
+      if (!/(auto|scroll)/.test(cs.overflowX) || el.scrollWidth <= el.clientWidth + 1) return false;
+      const max = el.scrollWidth - el.clientWidth, x = Math.abs(el.scrollLeft); // RTL lists use negative scrollLeft
+      return (dx > 0) === (cs.direction !== 'rtl') ? x < max - 1 : x > 0;
+    };
+    win.addEventListener('wheel', (e) => {
+      if (e.ctrlKey) return; // pinch zoom
+      for (let el = e.target; el && el.nodeType === 1 && el !== doc.body; el = el.parentElement) {
+        if (canScroll(el, e.deltaX, e.deltaY)) return;
+      }
+      e.preventDefault();
+      if (typeof lenis !== 'undefined') {
+        window.dispatchEvent(new WheelEvent('wheel', { deltaX: e.deltaX, deltaY: e.deltaY, deltaMode: e.deltaMode, cancelable: true }));
+      } else {
+        window.scrollBy(0, e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY);
+      }
+    }, { passive: false, capture: true });
+
+    // The pulsing hint on the first step goes away after the first tap.
+    doc.addEventListener('pointerdown', () => doc.documentElement.classList.add('cl-touched'), { once: true });
+  }
 })();

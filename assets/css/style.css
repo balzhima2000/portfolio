@@ -361,129 +361,79 @@ main {
 }
 
 /* ── WORKS PAGE ──────────────────────────────────────── */
+/* One preview per project: picture on one side, text on the other, swapping
+   sides row by row (option B in the Figma page "Works · layout options").
+   Desktop sizes follow the 1440 frame: 860 picture, 80 gap, 460 text. */
 .works-main {
   flex: 1;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 100px;
-  width: 100% !important;
-}
-
-.work-card {
-  display: block;
-  width: 100% !important;
-  overflow: visible;
-  /* Grid items default to min-width:auto, i.e. they refuse to shrink below their
-     min-content — so this card stretched to fit its carousel's full contents
-     (~2800px) and the whole page scrolled sideways instead of the carousel
-     scrolling inside it. min-width:0 lets the card stay at the column width so
-     .swiper-wrapper's overflow-x can do its job. */
-  min-width: 0;
-}
-
-.work-card .wc-title {
-  pointer-events: auto;
-}
-
-.work-card .wc-meta {
-  pointer-events: none;
-}
-
-.work-card .wc-title a {
-  pointer-events: auto;
-}
-
-.work-card.under-construction,
-.work-card.under-construction * {
-  cursor: not-allowed !important;
-}
-
-.swiper-wrapper {
-  box-sizing: border-box;
-  width: 100%;
-  height: 40vh;
   display: flex;
-  overflow-x: auto;
-  overflow-y: hidden;
-  -webkit-overflow-scrolling: touch;
-  scroll-behavior: auto;
-  gap: 10px;
-  padding: 0 20px;
-  scrollbar-width: none;
-  /* Must stay `auto`. This was `pan-y`, which told the browser to honour only
-     vertical touch gestures — but horizontal is the ONLY axis this element
-     scrolls, so the carousel couldn't be swiped on any touch device (it still
-     worked with a mouse, which is why it looked fine on desktop).
-     `auto` resolves by gesture direction: swipe sideways and the carousel
-     scrolls; swipe vertically and, since overflow-y is hidden, the gesture
-     bubbles up and scrolls the page. Both work. */
-  touch-action: auto;
+  flex-direction: column;
+  gap: 60px;
+  width: 100%;
+  /* Top padding clears the fixed nav, as in the Figma frame (24 + 80). */
+  padding: 104px 20px 0;
+  box-sizing: border-box;
 }
 
-.wc-thumb {
-  display: block;
-  height: 100%;
-  aspect-ratio: 4/3;
-  /* Opt out of the global `img { max-width: 100% }`. These live in a
-     horizontally scrolling carousel, so they're meant to be wider than their
-     container — that's what there is to scroll. On a phone the box wants to be
-     ~450px wide (338 tall x 4/3) but the container is only ~350px, so max-width
-     clamped the width while height:100% held the height, squashing the box from
-     4:3 to nearly square and making object-fit crop the photo to the wrong
-     shape. Only bit below ~600px, where the screen is narrower than a thumb. */
-  max-width: none;
-  object-fit: cover;
-  object-position: center;
-  flex-shrink: 0;
-  margin-right: 5px;
+.work-row {
+  display: grid;
+  grid-template-columns: minmax(0, 860fr) minmax(0, 460fr);
+  column-gap: clamp(40px, 5.6vw, 80px);
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+}
+
+.work-row:nth-child(even) {
+  grid-template-columns: minmax(0, 460fr) minmax(0, 860fr);
+}
+
+.work-row:nth-child(even) .wr-preview {
+  order: 2;
+}
+
+.wr-preview {
+  aspect-ratio: 3 / 2;
   overflow: hidden;
 }
 
-.wc-thumb:last-child {
-  margin-right: 0;
+.wr-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
-/* Each project's photos share one native format, so the card declares it and the
-   thumbnails aren't cropped to fit. Default above is 4:3, which matches the
-   NO TO RACISM spreads and the Coming Soon placeholder (all 1200x900). Add
-   `ratio-3-2` for a card whose photos are 3:2 — the YES YOU CAN set is
-   1600x1068 (1.498), which the 4:3 box was slicing 11% off the sides of. */
-.work-card.ratio-3-2 .wc-thumb {
-  aspect-ratio: 3/2;
+.wr-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: 460px;
 }
 
-.wc-meta {
-  display: flex;
-  flex-direction: row;
-  padding: 10px 20px 0 20px;
-  place-content: center space-between;
-  align-content: center;
-  gap: 20px;
-  width: 100% !important;
-  box-sizing: border-box;
-}
-.wc-title { 
-  display: flex;
-  grid-column: span 1;
-  font-size: 20px; 
-  font-weight: 400; 
+.wr-title {
   font-family: var(--font-nav);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--text);
 }
 
-.wc-description {
-  grid-column: span 4;
-  font-size: 16px;
+.wr-description {
+  font-size: 18px;
+  line-height: 26px;
   color: var(--muted);
 }
 
-.wc-info {
-  display: grid;
-  gap: 20px;
-  grid-template-columns: repeat(5, minmax(50px, 1fr));
-  width: 100% !important;
+.wr-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
 }
 
-.wc-tags {     
+.wc-tags {
   place-content: center;
   align-items: center;
   width: fit-content;
@@ -494,47 +444,6 @@ main {
   font-size: 11px;
   color: var(--muted);
   white-space: nowrap;
-  
-}
-
-.wc-tags-uc {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: fit-content;
-  /* Height is pinned to the SVG's own height (24) so the background scales 1:1
-     vertically. Left to hug its content the tag came out 23px, and that 23/24
-     squash put the top and bottom strokes on different sub-pixel phases —
-     antialiasing then rendered the bottom edge visibly lighter than the top. */
-  height: 24px;
-  padding: 0 14px;
-  /* Two-color "caution" border (near-black + amber) drawn as an inline SVG:
-     two dashed pill strokes, the amber offset by exactly one dash so it fills
-     the black's gaps — the ring is solid black-then-amber with no background
-     showing through. pathLength normalises the dash units so 14 pairs
-     distribute evenly around the perimeter with no seam, and the SVG's
-     proportions match the tag so the segments render uniform. The rect's rx
-     (11 = half its height) makes the stroke's outer edge a pill that lines up
-     exactly with the element's border-radius, so nothing gets clipped.
-     Fill stays transparent so the page background shows through. */
-  background-color: transparent;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='24'%3E%3Crect x='1' y='1' width='130' height='22' rx='11' ry='11' pathLength='280' fill='none' stroke='%23222222' stroke-width='2' stroke-dasharray='10 10' vector-effect='non-scaling-stroke'/%3E%3Crect x='1' y='1' width='130' height='22' rx='11' ry='11' pathLength='280' fill='none' stroke='%23E3A72F' stroke-width='2' stroke-dasharray='10 10' stroke-dashoffset='-10' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 100% 100%;
-  border-radius: 999px;
-  font-size: 9px;
-  color: var(--text);
-  white-space: nowrap;
-}
-
-.tag-stack {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  height: min-content;
-  flex-flow: row;
-  width: min-content;
 }
 
 .footer.works {
@@ -587,13 +496,14 @@ a.nav-item.archive {
      --dy             how far it drops below the row's top, in px at a 1440px
                       wide window (scales with the window, like the images)
      --w              optional fixed width at 1440, for small pieces (the logo)
+     --as             vertical alignment in the row (start by default)
    Phones get one column instead: see the max-width: 809px block. */
 .archive-grid {
   --unit: calc((100vw - 2 * var(--pad)) / 1400);   /* 1px of the 1440 design */
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   column-gap: var(--gap);
-  row-gap: calc(140 * var(--unit));
+  row-gap: calc(60 * var(--unit));
   align-items: start;
   width: 100%;
 }
@@ -603,6 +513,7 @@ a.nav-item.archive {
   grid-row: var(--row);
   margin: 0;
   margin-top: calc(var(--dy, 0) * var(--unit));
+  align-self: var(--as, start);
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -611,6 +522,33 @@ a.nav-item.archive {
 .archive-item--small {
   width: calc(var(--w) * var(--unit));
   justify-self: center;
+}
+
+/* Pieces spanning 2–3 columns hang a little smaller than their span, so the
+   big ones don't overpower the single-column pieces. --s is the share of the
+   span they take (default 82%); --js says which side of the span they hang
+   on: start for pieces on the left edge, end for the right edge, else centre. */
+.archive-item--wide {
+  width: calc(100% * var(--s, 0.82));
+  justify-self: var(--js, center);
+}
+
+/* The first poster sits in the middle of the first screen (columns 2–4,
+   centred), between piece 03 on the left and piece 02 on the right. On short
+   windows it shrinks (from 449 down to 340 design px wide) so the row under
+   it starts ~140px above the bottom of the window: the top of the next
+   poster shows, and it's clear the wall goes on. 0.71 is the poster's
+   width/height (1136/1600); 240px = top padding + the peek. */
+.archive-item--fit {
+  width: clamp(calc(340 * var(--unit)), calc((100vh - 240px - 60 * var(--unit)) * 0.71), calc(449 * var(--unit)));
+}
+
+/* The two pieces either side of the first poster hang with their bottoms
+   level with it, so the opening view is symmetric. Further down, rows
+   alternate: a big centred piece between two singles, then two pieces on the
+   left and right edges. --as:center centres each piece in its row's height. */
+.archive-item--side {
+  align-self: end;
 }
 
 .archive-img{
@@ -625,27 +563,6 @@ a.nav-item.archive {
   width: 100%;
   height: auto;
   cursor: pointer;
-}
-
-/* "01  Poster": number in white, type in grey, under the piece */
-.archive-caption {
-  display: flex;
-  gap: 10px;
-  margin-top: 12px;
-  font-family: var(--font-body);
-  font-size: 13px;
-  line-height: 1.3;
-  color: var(--muted);
-}
-
-.archive-caption span:first-child {
-  color: #ffffff;
-}
-
-/* The logo is narrower than its column: start its caption at the column edge,
-   like the others, rather than under the logo. */
-.archive-item--small .archive-caption {
-  width: max-content;
 }
 
 .footer.archive {
@@ -932,34 +849,34 @@ display: flex;
 
   /* ── WORKS PAGE - RESPONSIVE ──────────────────────────────────────── */
 
+  /* Phones: one column, picture first, text underneath. */
   .works-main {
-  grid-template-columns: 1fr !important;
-  flex: 1;
-  display: grid;
-  gap: 60px;
-  width: 100% !important;
-}
+    gap: 48px;
+    padding-top: 90px;
+  }
 
-  .work-card {
-  width: 100% !important;
-}
+  .work-row,
+  .work-row:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 16px;
+  }
 
-  .wc-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
+  .work-row:nth-child(even) .wr-preview {
+    order: 0;
+  }
 
-  .wc-info {
-  display:  flex;
-  flex-direction: column;
-  gap: 5px;
-  order: 1;
-}
+  .wr-text {
+    gap: 10px;
+  }
 
-.tag-stack {
-  order: 0;
-}
+  .wr-title {
+    font-size: 24px;
+  }
+
+  .wr-description {
+    font-size: 16px;
+    line-height: 1.4;
+  }
 
 /* ── MAIN - RESPONSIVE ──────────────────────────────────────── */
 
@@ -1052,10 +969,6 @@ flex-direction: row;
 
   .exp-item {
     width: 100%;
-  }
-
-  .work-card:nth-child(odd) {
-    border-right: none;
   }
 
   .footer {
